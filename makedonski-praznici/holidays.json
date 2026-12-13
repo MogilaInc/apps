@@ -1,0 +1,910 @@
+{
+ "rev": 2,
+ "app": 4,
+ "updated": "2026-12-13",
+ "notes": "Nu kan du trycka på en högtid och läsa om varför och hur den firas.",
+ "changes": [
+  "Infotexter om bakgrund, seder, mat och hälsningar",
+  "Ny: Коледе (5 januari)",
+  "Rättade texter för Бадник och Тодорица"
+ ],
+ "holidays": [
+  {
+   "id": "nova",
+   "mk": "Нова Година",
+   "sv": "Nyårsdagen.",
+   "cat": "stat",
+   "d": "01-01",
+   "off": "all",
+   "info": {
+    "bg": "Nyåret enligt den vanliga (gregorianska) kalendern. Den kyrkliga nyårsfesten kommer två veckor senare, på Vasilica.",
+    "how": [
+     "Nyårsafton firas med familj och vänner, fyrverkerier och fest på torgen.",
+     "Många firar nyår två gånger: nu och på Vasilica den 14 januari."
+    ],
+    "say": "Среќна Нова Година!"
+   }
+  },
+  {
+   "id": "kolede",
+   "mk": "Коледе",
+   "sv": "Kvällen före Badnik: brasor i kvarteren och barn som sjunger kolede-sånger.",
+   "cat": "folk",
+   "d": "01-05",
+   "info": {
+    "bg": "Kvällen före julafton. Namnet kommer från de gamla vintersolståndsfesterna (koleda) som fick ett kristet innehåll.",
+    "how": [
+     "Stora brasor tänds i kvarteren och på torgen, och grannar samlas runt elden.",
+     "Barn går runt och sjunger kolede-sånger och får frukt, nötter och mynt."
+    ],
+    "food": "Valnötter, torkad frukt och godis till barnen."
+   }
+  },
+  {
+   "id": "badnik",
+   "mk": "Бадник",
+   "sv": "Julafton. Barn sjunger från hus till hus, och på kvällen äter familjen ett fastebord med bröd med inbakat mynt.",
+   "cat": "ort",
+   "d": "01-06",
+   "off": "ort",
+   "info": {
+    "bg": "Julafton, dagen före Kristi födelse. Julfastan slutar med en fastemiddag på kvällen.",
+    "how": [
+     "Tidigt på morgonen går barn från hus till hus och sjunger. I många städer går barn i procession med en gyllene stjärna, Betlehemsstjärnan.",
+     "På kvällen samlas familjen kring ett fastebord (посна вечера) utan kött, mjölk och ägg.",
+     "Ett bröd med ett mynt inbakat bryts sist. Den som får myntet har tur hela året."
+    ],
+    "food": "Bönor (тавче гравче), sarma med ris, fisk, valnötter, torkad frukt, inlagda grönsaker och brödet med mynt (лепче со паричка)."
+   }
+  },
+  {
+   "id": "bozik",
+   "mk": "Божиќ",
+   "sv": "Ortodox jul, Kristi födelse. Hälsningen är \"Христос се роди!\" och svaret \"Навистина се роди!\"",
+   "cat": "ort",
+   "d": "01-07",
+   "off": "all",
+   "info": {
+    "bg": "Kristi födelse. Firas den 7 januari eftersom den makedonska kyrkan följer den julianska kalendern, som ligger 13 dagar efter.",
+    "how": [
+     "Morgongudstjänst i kyrkan.",
+     "Stor familjemåltid. Julfastan är slut och köttet är tillbaka på bordet.",
+     "Man hälsar varandra med julhälsningen i stället för \"god dag\"."
+    ],
+    "food": "Fläsk eller lamm, pita, sarma med kött och kakor.",
+    "say": "Христос се роди! – Навистина се роди!"
+   }
+  },
+  {
+   "id": "bozik2",
+   "mk": "Втор ден Божиќ",
+   "sv": "Annandag jul, Gudsmoderns synax.",
+   "cat": "ort",
+   "d": "01-08",
+   "info": {
+    "bg": "Annandag jul, då kyrkan hedrar Jungfru Maria, Jesu mor (Собор на Пресвета Богородица).",
+    "how": [
+     "Släktbesök fortsätter. Många passar på att hälsa på dem de inte hann träffa på juldagen."
+    ]
+   }
+  },
+  {
+   "id": "vasilica",
+   "mk": "Василица",
+   "sv": "Basilius den stores dag och det julianska nyåret, \"Стара Нова Година\". Familjen bryter en pita med ett gömt mynt.",
+   "cat": "folk",
+   "d": "01-14",
+   "info": {
+    "bg": "Basilius den stores dag och nyårsdagen i den julianska kalendern, \"det gamla nyåret\".",
+    "how": [
+     "Nyårskvällen den 13 januari firas med fest, ofta en andra nyårsfest.",
+     "En pita bakas med ett mynt i. Den som hittar myntet får lycka under året.",
+     "I Vevčani vid Ohrid hålls en maskerad karneval som är över tusen år gammal. De maskerade kallas vasiličari och driver bort det onda med satir och trummor."
+    ],
+    "food": "Pita med ett inbakat mynt, fläsk och festmat.",
+    "say": "Среќна Стара Нова Година!"
+   }
+  },
+  {
+   "id": "vodici",
+   "mk": "Водици",
+   "sv": "Herrens dop (Богојавление). Prästen kastar ett kors i sjön eller floden och unga män simmar efter det.",
+   "cat": "ort",
+   "d": "01-19",
+   "off": "ort",
+   "info": {
+    "bg": "Herrens dop (Богојавление). Kristus döptes i floden Jordan av Johannes Döparen. Dagen handlar om vattnets välsignelse.",
+    "how": [
+     "Prästen välsignar vattnet och kastar ett träkors i floden eller sjön. Män hoppar i det iskalla vattnet för att hämta upp det.",
+     "Den som får tag i korset sägs få lycka och välsignelse hela året.",
+     "De största ceremonierna är i Ohridsjön och i floden Vardar i Skopje.",
+     "Man tar med sig välsignat vatten hem och stänker det i huset."
+    ],
+    "food": "Dagen före, den 18 januari, är strikt fastedag."
+   }
+  },
+  {
+   "id": "jovan",
+   "mk": "Јовановден",
+   "sv": "Johannes Döparens samling. Vanlig namnsdag och familjeslava.",
+   "cat": "ort",
+   "d": "01-20",
+   "info": {
+    "bg": "Dagen efter Vodici hedras Johannes Döparen, som döpte Kristus.",
+    "how": [
+     "Namnsdag för alla som heter Jovan, Jovana, Jovanka med flera. Vänner ringer och gratulerar.",
+     "En vanlig familjeslava."
+    ],
+    "say": "Среќен имен ден!"
+   }
+  },
+  {
+   "id": "sava",
+   "mk": "Св. Сава",
+   "sv": "S:t Sava, den serbiska kyrkans grundare.",
+   "cat": "sam",
+   "d": "01-27",
+   "off": "srb",
+   "info": {
+    "bg": "S:t Sava (1100-talet) grundade den självständiga serbiska kyrkan och är skolornas skyddshelgon i den serbiska traditionen.",
+    "how": [
+     "Ledig dag för den serbiska gemenskapen i Nordmakedonien.",
+     "Skolfester och gudstjänster."
+    ]
+   }
+  },
+  {
+   "id": "atanas",
+   "mk": "Атанасовден",
+   "sv": "S:t Athanasios. Folkligt räknas dagen som vinterns vändpunkt.",
+   "cat": "ort",
+   "d": "01-31",
+   "info": {
+    "bg": "S:t Athanasios av Alexandria, kyrkofader på 300-talet. I folktraditionen betyder dagen att vintern börjar vända.",
+    "how": [
+     "Namnsdag för Atanas och Atanasija.",
+     "En vanlig familjeslava."
+    ]
+   }
+  },
+  {
+   "id": "trifun",
+   "mk": "Трифунден",
+   "sv": "S:t Tryfon, vinodlarnas skyddshelgon. Vinrankorna beskärs och vattnas med vin.",
+   "cat": "folk",
+   "d": "02-14",
+   "info": {
+    "bg": "S:t Tryfon, vinodlarnas skyddshelgon.",
+    "how": [
+     "Vinodlare går ut i vingårdarna, beskär de första rankorna och häller vin över dem för en god skörd.",
+     "Firas särskilt i vinbygder som Tikveš."
+    ],
+    "food": "Vin, bröd och kokt mat i vingården."
+   }
+  },
+  {
+   "id": "sretenie",
+   "mk": "Сретение Господово",
+   "sv": "Kyndelsmässa, Herrens frambärande i templet.",
+   "cat": "ort",
+   "d": "02-15",
+   "info": {
+    "bg": "Herrens frambärande i templet, 40 dagar efter julen. Den gamle Simeon tog emot Jesusbarnet.",
+    "how": [
+     "Gudstjänst i kyrkan."
+    ]
+   }
+  },
+  {
+   "id": "martinki",
+   "mk": "Мартинки",
+   "sv": "Första mars. Röda och vita trådar knyts runt handleden för hälsa och vår.",
+   "cat": "folk",
+   "d": "03-01",
+   "info": {
+    "bg": "Den 1 mars knyts röda och vita trådar för hälsa och vår. Seden finns i hela Balkan och står sedan 2017 på Unescos lista över immateriellt kulturarv.",
+    "how": [
+     "Man ger varandra мартинки: tvinnade röda och vita trådar runt handleden.",
+     "Tråden bärs tills man ser den första storken eller svalan, eller ett blommande träd. Sedan hängs den i ett träd."
+    ],
+    "say": "Среќен Први март!"
+   }
+  },
+  {
+   "id": "mladenci",
+   "mk": "Младенци",
+   "sv": "De fyrtio martyrerna av Sebaste. Folklig vårfest kring vårdagjämningen.",
+   "cat": "folk",
+   "d": "03-22",
+   "info": {
+    "bg": "De fyrtio martyrerna i Sebaste, soldater som frös ihjäl på en isbelagd sjö för sin tro på 300-talet. Dagen räknas också som vårens första dag.",
+    "how": [
+     "I Štip går man upp på kullen Isar och hälsar på 40 bekanta på vägen. Man plockar 40 småstenar och 40 blommor eller kvistar från mandelträden.",
+     "På toppen önskar man sig något och kastar 39 stenar i floden Bregalnica. Den sista läggs under kudden. Festen står på Unescos lista sedan 2013.",
+     "I andra trakter bakar man 40 små bröd eller kakor."
+    ],
+    "food": "Dagen ligger i stora fastan: fastemat."
+   }
+  },
+  {
+   "id": "blagovec",
+   "mk": "Благовештение",
+   "sv": "Jungfru Marie bebådelse (Благовец).",
+   "cat": "ort",
+   "d": "04-07",
+   "info": {
+    "bg": "Ängeln Gabriel kommer till Maria och bebådar att hon ska föda Guds son. Dagen är exakt nio månader före jul (i kyrkans kalender).",
+    "how": [
+     "Gudstjänst i kyrkan."
+    ],
+    "food": "Dagen ligger i stora fastan, men fisk är tillåten."
+   }
+  },
+  {
+   "id": "jazik",
+   "mk": "Ден на македонскиот јазик",
+   "sv": "Det makedoniska språkets dag, till minne av att alfabetet antogs 1945.",
+   "cat": "folk",
+   "d": "05-05",
+   "info": {
+    "bg": "Den 5 maj 1945 publicerades beslutet om det makedonska alfabetet i tidningen Nova Makedonija. Regeringen utlyste dagen 2019. Den är en vanlig arbetsdag.",
+    "how": [
+     "Skolor, universitet och bibliotek ordnar läsningar och föredrag om språket."
+    ]
+   }
+  },
+  {
+   "id": "gjurgj",
+   "mk": "Ѓурѓовден",
+   "sv": "S:t Georgs dag. Stor vårfest med kransar, gungor och fester utomhus.",
+   "cat": "folk",
+   "d": "05-06",
+   "info": {
+    "bg": "S:t Georg, krigare och martyr. I folktraditionen är det sommarhalvårets början: boskapen drevs upp till sommarbetet i bergen.",
+    "how": [
+     "Tidigt på morgonen plockar man örter och blommor och binder kransar till dörrar och boskap.",
+     "Man tvättar sig i morgondagg eller källvatten för hälsa.",
+     "Gungor hängs upp i träden och unga gungar och sjunger Ѓурѓовден-sånger.",
+     "Dagen firas även av turkar och romer som Hıdırellez."
+    ],
+    "food": "Lamm är traditionell festmat."
+   }
+  },
+  {
+   "id": "trud",
+   "mk": "Ден на трудот",
+   "sv": "Arbetarnas dag.",
+   "cat": "stat",
+   "d": "05-01",
+   "off": "all",
+   "info": {
+    "bg": "Arbetarnas internationella dag.",
+    "how": [
+     "Utflykter och picknick i naturen. Många tar långhelg."
+    ]
+   }
+  },
+  {
+   "id": "kim",
+   "mk": "Св. Кирил и Методиј",
+   "sv": "Kyrillos och Methodios, de slaviska bokstävernas skapare. Allslavisk upplysningsdag.",
+   "cat": "stat",
+   "d": "05-24",
+   "off": "all",
+   "info": {
+    "bg": "Bröderna Kyrillos och Methodios skapade det första slaviska skriftspråket på 800-talet. Deras lärjungar Kliment och Naum spred det från Ohrid.",
+    "how": [
+     "Högtider i skolor och kyrkor, och kransar läggs vid brödernas statyer.",
+     "Allslavisk upplysningsdag."
+    ]
+   }
+  },
+  {
+   "id": "ivan",
+   "mk": "Ивановден",
+   "sv": "Johannes Döparens födelse (Еньовден). Örter plockas och kransar binds vid midsommar.",
+   "cat": "folk",
+   "d": "07-07",
+   "info": {
+    "bg": "Johannes Döparens födelse, mitt i sommaren (Еньовден).",
+    "how": [
+     "Läkeörter plockas före soluppgången, då de sägs ha mest kraft.",
+     "Kransar av blommor och örter binds och hängs på dörrarna."
+    ]
+   }
+  },
+  {
+   "id": "petar",
+   "mk": "Петровден",
+   "sv": "Apostlarna Petrus och Paulus. Avslutar Petrusfastan.",
+   "cat": "ort",
+   "d": "07-12",
+   "info": {
+    "bg": "Apostlarna Petrus och Paulus, kyrkans två huvudapostlar. Petrusfastan slutar dagen före.",
+    "how": [
+     "Gudstjänst och mässor i kyrkor helgade åt Petrus och Paulus.",
+     "En vanlig familjeslava."
+    ],
+    "say": "Среќен имен ден! (till Petar, Pavle, Petra och Pavlina)"
+   }
+  },
+  {
+   "id": "ilinden",
+   "mk": "Илинден",
+   "sv": "Republikens dag. Minne av Ilindenupproret 1903 och ASNOM 1944; även profeten Elias dag.",
+   "cat": "stat",
+   "d": "08-02",
+   "off": "all",
+   "info": {
+    "bg": "Dagen förenar två händelser. Ilindenupproret mot Osmanska riket började den 2 augusti 1903 och Kruševorepubliken utropades. Den 2 augusti 1944 hölls ASNOM, där den makedonska staten grundades. Det är också profeten Elias dag.",
+    "how": [
+     "Den centrala högtiden hålls i Kruševo vid Mečkin Kamen, där upprorsmännen gjorde sitt sista motstånd.",
+     "ASNOM högtidlighålls vid klostret Prohor Pčinjski.",
+     "Kransnedläggningar, kultur och historiska skådespel."
+    ]
+   }
+  },
+  {
+   "id": "preobr",
+   "mk": "Преображение",
+   "sv": "Kristi förklaring.",
+   "cat": "ort",
+   "d": "08-19",
+   "info": {
+    "bg": "Kristi förklaring på berget Tabor, där lärjungarna såg honom stråla av ljus.",
+    "how": [
+     "De första druvorna och frukterna bärs till kyrkan och välsignas."
+    ],
+    "food": "Dagen ligger i Mariafastan, men fisk är tillåten."
+   }
+  },
+  {
+   "id": "golema",
+   "mk": "Голема Богородица",
+   "sv": "Jungfru Marie avsomnande (Успение). Stora pilgrimsfärder till klostren.",
+   "cat": "ort",
+   "d": "08-28",
+   "off": "ort",
+   "info": {
+    "bg": "Jungfru Marias död och upptagning till himlen (Успение). En av årets största högtider, föregången av två veckors fasta.",
+    "how": [
+     "Pilgrimsfärder till klostren tillägnade Maria. Många vakar natten före i kyrkan.",
+     "En vanlig familjeslava och bykyrkfest."
+    ]
+   }
+  },
+  {
+   "id": "nezav",
+   "mk": "Ден на независноста",
+   "sv": "Självständighetsdagen, folkomröstningen 1991.",
+   "cat": "stat",
+   "d": "09-08",
+   "off": "all",
+   "info": {
+    "bg": "Den 8 september 1991 röstade medborgarna för självständighet från Jugoslavien i en folkomröstning.",
+    "how": [
+     "Statliga ceremonier, flaggor och konserter."
+    ]
+   }
+  },
+  {
+   "id": "mala",
+   "mk": "Мала Богородица",
+   "sv": "Jungfru Marie födelse.",
+   "cat": "ort",
+   "d": "09-21",
+   "info": {
+    "bg": "Jungfru Marias födelse.",
+    "how": [
+     "Gudstjänst och bykyrkfester (собор) där kyrkan är tillägnad Maria."
+    ]
+   }
+  },
+  {
+   "id": "krst",
+   "mk": "Крстовден",
+   "sv": "Det heliga korsets upphöjelse.",
+   "cat": "ort",
+   "d": "09-27",
+   "info": {
+    "bg": "Korsets upphöjelse, till minne av att kejsarinnan Helena fann Kristi kors i Jerusalem.",
+    "how": [
+     "Korset bärs ut och välsignas i kyrkan."
+    ],
+    "food": "Strikt fastedag."
+   }
+  },
+  {
+   "id": "vost",
+   "mk": "Ден на народното востание",
+   "sv": "Folkupprorets dag, starten av motståndet mot ockupationen 1941.",
+   "cat": "stat",
+   "d": "10-11",
+   "off": "all",
+   "info": {
+    "bg": "Den 11 oktober 1941 började det väpnade motståndet mot ockupationen, med attacker i Prilep och Kumanovo.",
+    "how": [
+     "Kransnedläggningar vid minnesmärken över partisanerna."
+    ]
+   }
+  },
+  {
+   "id": "revol",
+   "mk": "Ден на македонската револуционерна борба",
+   "sv": "Den makedoniska revolutionära kampens dag, grundandet av MRO 1893.",
+   "cat": "stat",
+   "d": "10-23",
+   "off": "all",
+   "info": {
+    "bg": "Den 23 oktober 1893 grundades Makedoniska revolutionära organisationen (MRO) i Thessaloniki. Den ledde kampen för frihet och senare Ilindenupproret.",
+    "how": [
+     "Kransnedläggningar och minnesceremonier."
+    ]
+   }
+  },
+  {
+   "id": "mitar",
+   "mk": "Митровден",
+   "sv": "S:t Demetrios. Folkligt räknas vintern börja här.",
+   "cat": "ort",
+   "d": "11-08",
+   "info": {
+    "bg": "S:t Demetrios av Thessaloniki. I folkkalendern börjar vintern vid Mitrovden.",
+    "how": [
+     "En vanlig familjeslava.",
+     "Lördagen före är minnesdag för de döda (задушница)."
+    ]
+   }
+  },
+  {
+   "id": "arang",
+   "mk": "Аранѓеловден",
+   "sv": "Ärkeängeln Mikaels synax. Vanlig familjeslava.",
+   "cat": "ort",
+   "d": "11-21",
+   "info": {
+    "bg": "Ärkeängeln Mikael och alla himmelska makter. Det är alltså en ängladag.",
+    "how": [
+     "En vanlig familjeslava och namnsdag för Mihail och Mihaela."
+    ]
+   }
+  },
+  {
+   "id": "voved",
+   "mk": "Воведение",
+   "sv": "Jungfru Marie tempelgång.",
+   "cat": "ort",
+   "d": "12-04",
+   "info": {
+    "bg": "Den treåriga Maria förs till templet i Jerusalem.",
+    "how": [
+     "Gudstjänst."
+    ],
+    "food": "Dagen ligger i julfastan, men fisk är tillåten."
+   }
+  },
+  {
+   "id": "kliment",
+   "mk": "Св. Климент Охридски",
+   "sv": "Kliment av Ohrid, skolornas och bildningens skyddshelgon.",
+   "cat": "stat",
+   "d": "12-08",
+   "off": "all",
+   "info": {
+    "bg": "Kliment av Ohrid, lärjunge till Kyrillos och Methodios, grundade Ohrids litterära skola på 800-talet och undervisade tusentals elever. Han är skolornas och bildningens skyddshelgon.",
+    "how": [
+     "Skolor och universitetet i Skopje, som bär hans namn, firar dagen.",
+     "Högtidlig gudstjänst i Ohrid."
+    ]
+   }
+  },
+  {
+   "id": "nikola",
+   "mk": "Никољден",
+   "sv": "S:t Nikolaus. En av de vanligaste familjeslavorna.",
+   "cat": "ort",
+   "d": "12-19",
+   "info": {
+    "bg": "S:t Nikolaus av Myra, känd för sin godhet mot fattiga och barn. Han är en av de mest älskade helgonen och en mycket vanlig slava.",
+    "how": [
+     "Släkt och vänner kommer på besök hos familjer med Nikoljden som slava. Ingen behöver bjudas in.",
+     "Barnen kan få pengar eller mynt.",
+     "Vete, vin och särskilt bröd tas till kyrkan för välsignelse."
+    ],
+    "food": "Dagen ligger i julfastan, så bordet är fastemat: fisk, sarma med ris, bönor och sallader."
+   }
+  },
+  {
+   "id": "procka",
+   "mk": "Прочка",
+   "sv": "Förlåtelsens söndag före stora fastan. Man ber varandra om förlåtelse och tänder brasor.",
+   "cat": "folk",
+   "e": -49,
+   "info": {
+    "bg": "Söndagen före stora fastan. Man ber om förlåtelse innan fastan börjar.",
+    "how": [
+     "Yngre besöker äldre, kysser deras hand och ber om förlåtelse. Svaret är \"Бог да прости\".",
+     "Brasor tänds på kvällen.",
+     "Lek: ett kokt ägg hängs i ett snöre och barnen försöker fånga det med munnen (амкање)."
+    ],
+    "food": "Sista kvällen med mejeri och ägg, till exempel pita med ost, innan fastan.",
+    "say": "Прости ми! – Бог да прости."
+   }
+  },
+  {
+   "id": "todor",
+   "mk": "Тодорица",
+   "sv": "Theodors lördag, första lördagen i fastan. Vete välsignas till minne av de döda.",
+   "cat": "folk",
+   "e": -43,
+   "info": {
+    "bg": "S:t Theodor, lördagen i första fasteveckan. I folkkalendern markerar dagen övergången från vinter till vår.",
+    "how": [
+     "Kokt vete välsignas i kyrkan till minne av de döda.",
+     "I vissa trakter hedras dragdjuren och hålls hästlopp."
+    ],
+    "food": "Fastemat."
+   }
+  },
+  {
+   "id": "lazar",
+   "mk": "Лазарица",
+   "sv": "Lasarus lördag. Flickor går runt och sjunger lazarkasånger.",
+   "cat": "ort",
+   "e": -8,
+   "info": {
+    "bg": "Kristus väcker upp Lasarus från de döda, dagen före palmsöndagen.",
+    "how": [
+     "Unga flickor, лазарки, klär sig i kransar och går från hus till hus. De sjunger sånger som välsignar familjen och får ägg och små gåvor.",
+     "Varje by har ofta sina egna lazarsånger."
+    ]
+   }
+  },
+  {
+   "id": "cvet",
+   "mk": "Цветници",
+   "sv": "Palmsöndagen. Videkvistar välsignas i kyrkan.",
+   "cat": "ort",
+   "e": -7,
+   "info": {
+    "bg": "Kristi intåg i Jerusalem, en vecka före påsk.",
+    "how": [
+     "Videkvistar välsignas i kyrkan och tas med hem, där de sätts vid ikonen."
+    ],
+    "food": "Fisk är tillåten trots fastan."
+   }
+  },
+  {
+   "id": "velcet",
+   "mk": "Велики Четврток",
+   "sv": "Skärtorsdag. Påskäggen färgas, det första ägget rött.",
+   "cat": "ort",
+   "e": -3,
+   "info": {
+    "bg": "Den sista måltiden. Påskförberedelserna börjar.",
+    "how": [
+     "Påskäggen färgas. Det första ägget färgas rött före soluppgången.",
+     "Det första ägget ställs vid ikonen och sparas till nästa påsk."
+    ]
+   }
+  },
+  {
+   "id": "velpet",
+   "mk": "Велики Петок",
+   "sv": "Långfredag.",
+   "cat": "ort",
+   "e": -2,
+   "off": "ort",
+   "info": {
+    "bg": "Kristi korsfästelse. Årets sorgligaste dag.",
+    "how": [
+     "Ingen fest eller musik. Gudstjänst med procession runt kyrkan med Kristi gravkläde (епитафиј)."
+    ],
+    "food": "Strikt fasta, många äter nästan ingenting."
+   }
+  },
+  {
+   "id": "velsab",
+   "mk": "Велика Сабота",
+   "sv": "Påskafton. Midnattsgudstjänst och procession runt kyrkan.",
+   "cat": "ort",
+   "e": -1,
+   "info": {
+    "bg": "Dagen då Kristus låg i graven.",
+    "how": [
+     "Vid midnatt förkunnas uppståndelsen i alla kyrkor. Alla tänder ljus och går tre varv runt kyrkan.",
+     "Man tar med sig det tända ljuset hem."
+    ]
+   }
+  },
+  {
+   "id": "velig",
+   "mk": "Велигден",
+   "sv": "Påskdagen, årets största högtid. \"Христос воскресе!\" – \"Навистина воскресе!\"",
+   "cat": "ort",
+   "e": 0,
+   "info": {
+    "bg": "Kristi uppståndelse. Årets största kristna högtid.",
+    "how": [
+     "Man hälsar med påskhälsningen i stället för \"god dag\" ända till Spasovden.",
+     "Äggknackning: man slår äggen mot varandra, och den vars ägg håller får tur.",
+     "Firandet pågår i tre dagar, med gudstjänst, processioner med kors och bykyrkfester (собори) med sång och oro-dans."
+    ],
+    "food": "Röda ägg, lamm, påskbröd (козинак) och pita.",
+    "say": "Христос воскресе! – Навистина воскресе!"
+   }
+  },
+  {
+   "id": "velig2",
+   "mk": "Втор ден Велигден",
+   "sv": "Annandag påsk.",
+   "cat": "ort",
+   "e": 1,
+   "off": "all",
+   "info": {
+    "bg": "Andra påskdagen. Ledig för alla i Nordmakedonien.",
+    "how": [
+     "Släktbesök och utflykter. På många håll går processioner med kors till heliga platser."
+    ]
+   }
+  },
+  {
+   "id": "spas",
+   "mk": "Спасовден",
+   "sv": "Kristi himmelsfärd, 40 dagar efter påsk.",
+   "cat": "ort",
+   "e": 39,
+   "info": {
+    "bg": "Kristi himmelsfärd, 40 dagar efter påsk. Påskhälsningen används till denna dag.",
+    "how": [
+     "Gudstjänst. En vanlig familjeslava och bykyrkfest."
+    ]
+   }
+  },
+  {
+   "id": "duhpet",
+   "mk": "Петок пред Духовден",
+   "sv": "Ledig fredag inför Duhovden.",
+   "cat": "ort",
+   "e": 47,
+   "off": "ort",
+   "info": {
+    "bg": "Lagen ger ortodoxa en ledig fredag inför Duhovden. Det blir en långhelg med Задушница och pingst.",
+    "how": [
+     "Många åker hem till hembyn för att besöka familjens gravar på lördagen."
+    ]
+   }
+  },
+  {
+   "id": "zadus1",
+   "mk": "Задушница",
+   "sv": "Vinterns minneslördag, före köttfastans vecka. Familjer besöker gravarna.",
+   "cat": "ort",
+   "e": -57,
+   "info": {
+    "bg": "Minneslördag för de döda före köttfastan. Kyrkan har tre sådana lördagar om året.",
+    "how": [
+     "Familjen besöker gravarna, tänder ljus och tar med mat och vete, som välsignas och delas ut till minne av de döda."
+    ],
+    "food": "Kokt vete (жито) med socker och nötter."
+   }
+  },
+  {
+   "id": "zadus",
+   "mk": "Задушница",
+   "sv": "Minneslördag före Duhovden. Familjer besöker gravarna.",
+   "cat": "ort",
+   "e": 48,
+   "info": {
+    "bg": "Minneslördag före pingst, den största av årets tre minnesdagar för de döda.",
+    "how": [
+     "Familjen besöker gravarna, tänder ljus och delar ut mat till minne av de döda."
+    ],
+    "food": "Kokt vete (жито), bröd och frukt."
+   }
+  },
+  {
+   "id": "zadus3",
+   "mk": "Задушница",
+   "sv": "Höstens minneslördag, före Mitrovden. Familjer besöker gravarna.",
+   "cat": "ort",
+   "sat": "11-08",
+   "info": {
+    "bg": "Höstens minneslördag, före Mitrovden.",
+    "how": [
+     "Familjen besöker gravarna, tänder ljus och delar ut mat till minne av de döda."
+    ],
+    "food": "Kokt vete (жито)."
+   }
+  },
+  {
+   "id": "duh",
+   "mk": "Духовден",
+   "sv": "Pingst (Педесетница), den helige Andes nedstigande.",
+   "cat": "ort",
+   "e": 49,
+   "info": {
+    "bg": "Pingst (Педесетница). Den helige Ande steg ned över apostlarna 50 dagar efter påsk. Kyrkans födelsedag. I folktraditionen är dagen förknippad med de dödas själar.",
+    "how": [
+     "Gudstjänst med knäböjningsböner.",
+     "Kyrkan dekoreras med grönt."
+    ]
+   }
+  },
+  {
+   "id": "ramazan",
+   "mk": "Рамазан Бајрам",
+   "sv": "Id al-fitr, slutet på ramadan.",
+   "cat": "mus",
+   "isl": "fitr",
+   "off": "all",
+   "info": {
+    "bg": "Id al-fitr. Fastemånaden Ramadan slutar. En av islams två stora högtider och ledig dag för alla i Nordmakedonien.",
+    "how": [
+     "Dagen börjar med bajrambön i moskén.",
+     "Därefter besöker man gravarna och hedrar släktens döda.",
+     "Sedan besöker man släkt och grannar. Barn får godis och pengar."
+    ],
+    "food": "Baklava, sötsaker och festmåltid.",
+    "say": "Бајрам шериф мубарек олсун! / Честит Бајрам!"
+   }
+  },
+  {
+   "id": "kurban",
+   "mk": "Курбан Бајрам",
+   "sv": "Id al-adha, offerfesten.",
+   "cat": "mus",
+   "isl": "adha",
+   "off": "mus",
+   "info": {
+    "bg": "Id al-adha, offerfesten, till minne av Abrahams vilja att offra sin son. Infaller under pilgrimsfärden till Mekka.",
+    "how": [
+     "Bajrambön i moskén på morgonen.",
+     "Familjer som har råd slaktar ett offerdjur, ofta ett lamm. Köttet delas mellan familjen, släkt och de fattiga."
+    ],
+    "food": "Lamm och baklava.",
+    "say": "Бајрам шериф мубарек олсун! / Честит Бајрам!"
+   }
+  },
+  {
+   "id": "roma",
+   "mk": "Меѓународен ден на Ромите",
+   "sv": "Internationella romadagen.",
+   "cat": "sam",
+   "d": "04-08",
+   "off": "rom",
+   "info": {
+    "bg": "Till minne av den första romska världskongressen i London 1971, där romernas flagga och hymn antogs.",
+    "how": [
+     "Kulturfester, musik och samlingar, särskilt i Šuto Orizari i Skopje."
+    ]
+   }
+  },
+  {
+   "id": "vlasi",
+   "mk": "Национален ден на Власите",
+   "sv": "Vlachernas (arumänernas) nationaldag.",
+   "cat": "sam",
+   "d": "05-23",
+   "off": "vla",
+   "info": {
+    "bg": "Vlachernas (arumänernas) nationaldag, till minne av att Osmanska riket erkände dem som en egen gemenskap 1905.",
+    "how": [
+     "Kulturprogram i Kruševo, Bitola och Štip."
+    ]
+   }
+  },
+  {
+   "id": "bosn",
+   "mk": "Меѓународен ден на Бошњаците",
+   "sv": "Bosniakernas dag.",
+   "cat": "sam",
+   "d": "09-28",
+   "off": "bos",
+   "info": {
+    "bg": "Bosniakernas dag, till minne av bosniakernas nationella församling 1993.",
+    "how": [
+     "Kulturprogram och samlingar."
+    ]
+   }
+  },
+  {
+   "id": "alb",
+   "mk": "Ден на Албанската азбука",
+   "sv": "Det albanska alfabetets dag.",
+   "cat": "sam",
+   "d": "11-22",
+   "off": "alb",
+   "info": {
+    "bg": "Den 22 november 1908 enades man om det albanska alfabetet vid kongressen i Bitola (Manastir).",
+    "how": [
+     "Ceremonier vid alfabetets museum i Bitola, och skolor firar."
+    ]
+   }
+  },
+  {
+   "id": "tur",
+   "mk": "Ден на наставата на турски јазик",
+   "sv": "Dagen för undervisning på turkiska.",
+   "cat": "sam",
+   "d": "12-21",
+   "off": "tur",
+   "info": {
+    "bg": "Dagen till minne av att undervisning på turkiska infördes 1944.",
+    "how": [
+     "Skolfester och kulturprogram."
+    ]
+   }
+  },
+  {
+   "id": "katpet",
+   "mk": "Велики Петок (католички)",
+   "sv": "Långfredag enligt den västliga kalendern.",
+   "cat": "sam",
+   "w": -2,
+   "info": {
+    "bg": "Långfredag enligt den västliga kalendern, för katoliker och protestanter.",
+    "how": [
+     "Gudstjänst. Ingen ledig dag i Nordmakedonien."
+    ]
+   }
+  },
+  {
+   "id": "katvel",
+   "mk": "Втор ден Велигден (католички)",
+   "sv": "Annandag påsk enligt den västliga kalendern.",
+   "cat": "sam",
+   "w": 1,
+   "off": "kat",
+   "info": {
+    "bg": "Annandag påsk enligt den västliga kalendern.",
+    "how": [
+     "Ledig dag för katoliker och protestanter."
+    ]
+   }
+  },
+  {
+   "id": "svetci",
+   "mk": "Сите Светци",
+   "sv": "Alla helgons dag.",
+   "cat": "sam",
+   "d": "11-01",
+   "off": "kat",
+   "info": {
+    "bg": "Alla helgons dag i den västliga kyrkan.",
+    "how": [
+     "Gravbesök och mässa. Ledig dag för katoliker."
+    ]
+   }
+  },
+  {
+   "id": "katboz",
+   "mk": "Божиќ (католички)",
+   "sv": "Juldagen enligt den västliga kalendern.",
+   "cat": "sam",
+   "d": "12-25",
+   "off": "kat",
+   "info": {
+    "bg": "Juldagen enligt den gregorianska kalendern, för katoliker och protestanter.",
+    "how": [
+     "Midnattsmässa och familjefest. Ledig dag för katoliker."
+    ]
+   }
+  },
+  {
+   "id": "yk",
+   "mk": "Јом Кипур",
+   "sv": "Försoningsdagen.",
+   "cat": "sam",
+   "heb": "yk",
+   "off": "jud",
+   "info": {
+    "bg": "Försoningsdagen, judendomens heligaste dag.",
+    "how": [
+     "Fasta från solnedgång till solnedgång och bön i synagogan. Ledig dag för den judiska gemenskapen."
+    ]
+   }
+  }
+ ],
+ "overrides": {}
+}

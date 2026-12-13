@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--red:#c8102e;--deep:light-dark(#9e0b22,#5c0614);--sun:#ffd500;--bg:light-dark(#fffaf0,#16100f);--card:light-dark(#ffffff,#221917);--ink:light-dark(#1d1514,#f6ece8);--mute:light-dark(#6b5d59,#b9a7a2);--line:light-dark(#eadfd6,#3a2c29);--ort:light-dark(#7a4a00,#f0b64a);--folk:light-dark(#1f6b3a,#7fd39b);--mus:light-dark(#0b5e6b,#6fd0dc);--sam:light-dark(#5a4a8a,#b8a6f0);--stat:var(--red)}
+:root{color-scheme:light dark;--red:#c8102e;--deep:light-dark(#9e0b22,#5c0614);--sun:#ffd500;--bg:light-dark(#fffaf0,#16100f);--card:light-dark(#ffffff,#221917);--ink:light-dark(#1d1514,#f6ece8);--mute:light-dark(#6b5d59,#b9a7a2);--line:light-dark(#eadfd6,#3a2c29);--ort:light-dark(#7a4a00,#f0b64a);--folk:light-dark(#1f6b3a,#7fd39b);--mus:light-dark(#0b5e6b,#6fd0dc);--sam:light-dark(#5a4a8a,#b8a6f0);--fam:light-dark(#a06a00,#ffcf3a);--stat:var(--red)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
@@ -45,6 +45,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{ou
 <div class="next" id="next"><small>Nästa högtid</small><b>&nbsp;</b><span class="when">&nbsp;</span></div>
 </div>
 </header>
+<section class="upd" id="upd" hidden aria-live="polite"><div class="wrap"><div><b id="updT"></b><div id="updN"></div><ul id="updL"></ul></div><div class="acts"><button class="btn ghost" id="updLater">Senare</button><button class="btn" id="updGo">Uppdatera nu</button></div></div></section>
 
 <style>
 .bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
@@ -82,6 +83,7 @@ main.wrap{padding-block:22px 10px}
 .d.has{cursor:pointer;background:light-dark(#fdf1ec,#2c201d)}
 .d.free{background:var(--red);color:#fff;font-weight:700}
 .d.today{box-shadow:inset 0 0 0 2px var(--ink)}
+.d.famd{box-shadow:inset 0 0 0 3px var(--fam)}
 .d.sun{color:var(--red)}.d.free.sun{color:#fff}
 .dots{display:flex;gap:3px;flex-wrap:wrap;justify-content:center}
 .dots i{width:7px;height:7px;border-radius:50%;background:var(--c)}
@@ -136,6 +138,47 @@ main.wrap{padding-block:22px 10px}
 .how li{margin-bottom:4px}
 .cnt{font-size:14px;opacity:.85;margin-top:8px}
 </style>
+<style>
+.fam{background:light-dark(#fff3cc,#2a2110);border-block:1px solid var(--line)}
+.fam .wrap{padding-block:30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px}
+@media(max-width:860px){.fam .wrap{grid-template-columns:1fr}}
+.fam h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:10px}
+.fam p{margin:0 0 10px}
+.fam label{display:block;font-weight:600;margin:12px 0 6px;font-size:15px}
+.fam select,.fam input{width:100%;min-height:46px;border-radius:10px;border:1px solid var(--line);padding:0 12px;font-size:16px;background:var(--card);color:var(--ink)}
+.fam .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.fam .btn.pri{margin-top:14px}
+.famlist{display:grid;gap:10px;align-content:start}
+.fe{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--fam);border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.fe div{flex:1}
+.fe b{font:700 18px Rubik,sans-serif;display:block}
+.fe small{color:var(--mute)}
+.fe .btn{min-height:40px}
+.hint{font-size:14px;color:var(--mute)}
+</style>
+<section class="fam" id="familj" aria-labelledby="famh">
+<div class="wrap">
+<div>
+<h2 id="famh">Vår familj</h2>
+<p>Lägg till familjens <b>слава</b> – helgonet som familjen firar varje år och som går i arv från far till son. Du kan också lägga till namnsdagar (<b>имен ден</b>) och byns fest (<b>собор</b>). Dagarna syns i kalendern och följer med i exporten.</p>
+<label for="fKind">Typ</label>
+<select id="fKind"><option value="slava">Слава – familjens helgon</option><option value="imenden">Имен ден – namnsdag</option><option value="sobor">Собор – byns eller kyrkans fest</option></select>
+<label for="fSaint">Helgon</label>
+<select id="fSaint"></select>
+<div id="fCustom" hidden>
+<label for="fCName">Helgonets namn</label><input id="fCName" maxlength="60" placeholder="t.ex. Св. Ѓорѓи Кратовски">
+<div class="row"><div><label for="fCDay">Dag</label><input id="fCDay" type="number" min="1" max="31" inputmode="numeric" placeholder="1–31"></div><div><label for="fCMon">Månad</label><select id="fCMon"></select></div></div>
+<p class="hint" style="margin-top:6px">Ange datumet enligt nya stilen, som det står i makedonska kyrkokalendern.</p>
+</div>
+<label for="fWho">Vem eller vilken familj? <span class="hint">(valfritt)</span></label>
+<input id="fWho" maxlength="60" placeholder="t.ex. Familjen Petrovski eller Petar">
+<button class="btn pri" id="fAdd">Lägg till</button>
+<p class="hint" style="margin-top:10px">Sparas bara i den här webbläsaren. Den som vill ha samma dagar i telefonen exporterar kalenderfilen.</p>
+</div>
+<div class="famlist" id="famList" aria-live="polite"></div>
+</div>
+</section>
+
 <section class="exp" aria-labelledby="exph">
 <div class="wrap">
 <div>
@@ -162,34 +205,63 @@ main.wrap{padding-block:22px 10px}
 .src{padding-block:22px 40px;font-size:14px;color:var(--mute)}
 .src a{color:inherit}
 dialog{border:0;border-radius:16px;max-width:min(560px,92vw);padding:20px;background:var(--card);color:var(--ink)}
+#det{max-width:min(680px,96vw);width:100%;max-height:88vh;padding:0;overflow:auto}
+#det .dh{position:sticky;top:0;background:var(--red);color:#fff;padding:16px 20px;display:flex;align-items:center;gap:12px;z-index:1}
+#det .dh b{font:700 20px Rubik,sans-serif;flex:1}
+#det .dh button{background:rgba(255,255,255,.15);color:#fff;border:0;width:44px;height:44px;border-radius:10px;font-size:22px;cursor:pointer}
+.dv{padding:18px 20px;border-bottom:1px solid var(--line)}
+.dv h2{font-size:26px}
+.dv .tl{color:var(--mute)}
+.dv h4{font:700 13px Rubik,sans-serif;color:var(--c);margin:16px 0 4px;text-transform:none;letter-spacing:0}
+.dv p{margin:0}
+.dv ul{margin:0;padding-inline-start:20px}
+.dv li{margin:3px 0}
+.dv .say{font:600 18px Rubik,sans-serif;background:light-dark(#fff3cc,#2a2110);border-radius:10px;padding:10px 14px;display:inline-block}
+.dv .fast{background:light-dark(#eef6ef,#16261b);border-radius:10px;padding:8px 12px;font-size:15px;margin-top:14px}
+.dv .acts{margin-top:14px}
+.more{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-align:start}
+.more:hover h3{text-decoration:underline}
+@media(max-width:600px){#det{max-width:100vw;margin:auto 0 0;border-radius:16px 16px 0 0;max-height:92vh}}
 dialog::backdrop{background:rgba(0,0,0,.5)}
 dialog textarea{width:100%;height:180px;font:13px/1.4 ui-monospace,monospace;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:8px}
 dialog .acts{justify-content:flex-end}
 .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
 .toast.on{opacity:1}
+.upd{background:var(--sun);color:#1d1514;position:fixed;left:0;right:0;bottom:0;z-index:15;box-shadow:0 -6px 24px rgba(0,0,0,.25);max-height:70vh;overflow:auto}
+.upd .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:14px}
+.upd b{font:700 18px Rubik,sans-serif}
+.upd ul{margin:4px 0 0;padding-inline-start:18px;font-size:14px}
+.upd .btn{background:#1d1514;color:#fff;border-color:#1d1514}
+.upd .btn.ghost{background:transparent;color:#1d1514}
+.upd .acts{margin:0 0 0 auto}
+.dataline{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 </style>
 <footer class="wrap src">
+<p class="dataline"><span id="dataInfo">Högtidsdata: inbyggd version</span><button class="btn" id="chk">Sök efter uppdatering</button></p>
 <p><b>Om datumen.</b> Statliga helgdagar och lediga dagar följer Nordmakedoniens lag om helgdagar. Infaller en statlig helgdag på en söndag blir måndagen ledig. Bajram-datumen räknas fram med Umm al-Qura-kalendern och kan skilja en dag från det datum som Islamiska religiösa samfundet tillkännager. Ortodoxa fasta högtider anges i nya stilens datum (julianskt datum + 13 dagar, gäller till 2099).</p>
-<p>Källor: <a href="https://en.wikipedia.org/wiki/Public_holidays_in_North_Macedonia">Public holidays in North Macedonia</a> · <a href="https://duma.mk/vesti-2/site-nerabotni-denovi-vo-2026-ta-godina-spored-zakonot-za-praznici/">Неработни денови 2026 (Duma.mk)</a> · <a href="https://www.mtsp.gov.mk/">Министерство за социјална политика</a></p>
+<p>Källor: <a href="https://duma.mk/vesti-2/site-nerabotni-denovi-vo-2026-ta-godina-spored-zakonot-za-praznici/">Неработни денови 2026 (Duma.mk)</a> · <a href="https://merot.com/nerabotni-denovi/">Неработни денови 2026–2027 (Merot)</a> · <a href="https://www.m-p-c.org/?page_id=27">МПЦ – празничен црковен календар</a> · <a href="https://pravoslavenkalendar.mk/">Православен календар 2026</a> · <a href="https://en.wikipedia.org/wiki/Public_holidays_in_North_Macedonia">Public holidays in North Macedonia</a> · <a href="https://en.wikipedia.org/wiki/Macedonian_Language_Day">Macedonian Language Day</a> · <a href="https://www.mtsp.gov.mk/">Министерство за социјална политика</a></p>
 </footer>
 
 <dialog id="dlg"><h3 style="font-size:20px;margin-bottom:8px">Kopiera kalenderfilen</h3><p style="margin:0 0 10px;font-size:15px">Nedladdning går inte i den här vyn. Kopiera texten, spara den som en fil som slutar på <b>.ics</b> och öppna den på telefonen. Eller använd Google-knappen vid varje högtid.</p><textarea id="dlgt" readonly></textarea><div class="acts"><button class="btn" id="dlgc">Stäng</button><button class="btn pri" id="dlgcopy">Kopiera</button></div></dialog>
+<dialog id="det" aria-labelledby="detT"><div class="dh"><b id="detT"></b><button id="detX" aria-label="Stäng">×</button></div><div id="detB"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 {
 // ---------- data ----------
-const CATS={stat:{sv:'Statliga helgdagar',c:'--stat'},ort:{sv:'Ortodoxa',c:'--ort'},folk:{sv:'Folktradition',c:'--folk'},mus:{sv:'Muslimska',c:'--mus'},sam:{sv:'Andra samfund',c:'--sam'}};
-const OFF={all:'Ledigt för alla i Nordmakedonien',ort:'Ledigt för ortodoxa',mus:'Ledigt för muslimer',kat:'Ledigt för katoliker',jud:'Ledigt för judar',rom:'Ledigt för romer',vla:'Ledigt för vlacher',alb:'Ledigt för albaner',tur:'Ledigt för turkar',bos:'Ledigt för bosniaker'};
+const CATS={stat:{sv:'Statliga helgdagar',c:'--stat'},ort:{sv:'Ortodoxa',c:'--ort'},folk:{sv:'Folktradition',c:'--folk'},mus:{sv:'Muslimska',c:'--mus'},sam:{sv:'Andra samfund',c:'--sam'},fam:{sv:'Vår familj',c:'--fam'}};
+const OFF={all:'Ledigt för alla i Nordmakedonien',ort:'Ledigt för ortodoxa',mus:'Ledigt för muslimer',kat:'Ledigt för katoliker',jud:'Ledigt för judar',rom:'Ledigt för romer',vla:'Ledigt för vlacher',alb:'Ledigt för albaner',tur:'Ledigt för turkar',srb:'Ledigt för serber',bos:'Ledigt för bosniaker'};
 // d: fast datum (MM-DD, nya stilen) · e: dagar från ortodox påsk · w: dagar från västlig påsk · isl: fitr|adha · heb: yk
-const H=[
+const H0=[
 {id:'nova',mk:'Нова Година',sv:'Nyårsdagen.',cat:'stat',d:'01-01',off:'all'},
-{id:'badnik',mk:'Бадник',sv:'Julafton. Badnik-brasan tänds och česnica-brödet med ett gömt mynt bryts vid middagen.',cat:'ort',d:'01-06',off:'ort'},
-{id:'bozik',mk:'Божиќ',sv:'Ortodox jul, Kristi födelse. Hälsningen är "Христос се роди!" och svaret "Вистина се роди!"',cat:'ort',d:'01-07',off:'all'},
+{id:'kolede',mk:'Коледе',sv:'Kvällen före Badnik: brasor i kvarteren och barn som sjunger kolede-sånger.',cat:'folk',d:'01-05'},
+{id:'badnik',mk:'Бадник',sv:'Julafton. Barn sjunger från hus till hus, och på kvällen äter familjen ett fastebord med bröd med inbakat mynt.',cat:'ort',d:'01-06',off:'ort'},
+{id:'bozik',mk:'Божиќ',sv:'Ortodox jul, Kristi födelse. Hälsningen är "Христос се роди!" och svaret "Навистина се роди!"',cat:'ort',d:'01-07',off:'all'},
 {id:'bozik2',mk:'Втор ден Божиќ',sv:'Annandag jul, Gudsmoderns synax.',cat:'ort',d:'01-08'},
 {id:'vasilica',mk:'Василица',sv:'Basilius den stores dag och det julianska nyåret, "Стара Нова Година". Familjen bryter en pita med ett gömt mynt.',cat:'folk',d:'01-14'},
 {id:'vodici',mk:'Водици',sv:'Herrens dop (Богојавление). Prästen kastar ett kors i sjön eller floden och unga män simmar efter det.',cat:'ort',d:'01-19',off:'ort'},
 {id:'jovan',mk:'Јовановден',sv:'Johannes Döparens samling. Vanlig namnsdag och familjeslava.',cat:'ort',d:'01-20'},
+{id:'sava',mk:'Св. Сава',sv:'S:t Sava, den serbiska kyrkans grundare.',cat:'sam',d:'01-27',off:'srb'},
 {id:'atanas',mk:'Атанасовден',sv:'S:t Athanasios. Folkligt räknas dagen som vinterns vändpunkt.',cat:'ort',d:'01-31'},
 {id:'trifun',mk:'Трифунден',sv:'S:t Tryfon, vinodlarnas skyddshelgon. Vinrankorna beskärs och vattnas med vin.',cat:'folk',d:'02-14'},
 {id:'sretenie',mk:'Сретение Господово',sv:'Kyndelsmässa, Herrens frambärande i templet.',cat:'ort',d:'02-15'},
@@ -216,7 +288,7 @@ const H=[
 {id:'kliment',mk:'Св. Климент Охридски',sv:'Kliment av Ohrid, skolornas och bildningens skyddshelgon.',cat:'stat',d:'12-08',off:'all'},
 {id:'nikola',mk:'Никољден',sv:'S:t Nikolaus. En av de vanligaste familjeslavorna.',cat:'ort',d:'12-19'},
 {id:'procka',mk:'Прочка',sv:'Förlåtelsens söndag före stora fastan. Man ber varandra om förlåtelse och tänder brasor.',cat:'folk',e:-49},
-{id:'todor',mk:'Тодорица',sv:'Theodors lördag, första lördagen i fastan. Traditionellt hästkapplöpningar.',cat:'folk',e:-43},
+{id:'todor',mk:'Тодорица',sv:'Theodors lördag, första lördagen i fastan. Vete välsignas till minne av de döda.',cat:'folk',e:-43},
 {id:'lazar',mk:'Лазарица',sv:'Lasarus lördag. Flickor går runt och sjunger lazarkasånger.',cat:'ort',e:-8},
 {id:'cvet',mk:'Цветници',sv:'Palmsöndagen. Videkvistar välsignas i kyrkan.',cat:'ort',e:-7},
 {id:'velcet',mk:'Велики Четврток',sv:'Skärtorsdag. Påskäggen färgas, det första ägget rött.',cat:'ort',e:-3},
@@ -226,7 +298,9 @@ const H=[
 {id:'velig2',mk:'Втор ден Велигден',sv:'Annandag påsk.',cat:'ort',e:1,off:'all'},
 {id:'spas',mk:'Спасовден',sv:'Kristi himmelsfärd, 40 dagar efter påsk.',cat:'ort',e:39},
 {id:'duhpet',mk:'Петок пред Духовден',sv:'Ledig fredag inför Duhovden.',cat:'ort',e:47,off:'ort'},
-{id:'zadus',mk:'Задушница',sv:'Minneslördag före pingst. Familjer besöker gravarna.',cat:'ort',e:48},
+{id:'zadus1',mk:'Задушница',sv:'Vinterns minneslördag, före köttfastans vecka. Familjer besöker gravarna.',cat:'ort',e:-57},
+{id:'zadus',mk:'Задушница',sv:'Minneslördag före Duhovden. Familjer besöker gravarna.',cat:'ort',e:48},
+{id:'zadus3',mk:'Задушница',sv:'Höstens minneslördag, före Mitrovden. Familjer besöker gravarna.',cat:'ort',sat:'11-08'},
 {id:'duh',mk:'Духовден',sv:'Pingst (Педесетница), den helige Andes nedstigande.',cat:'ort',e:49},
 {id:'ramazan',mk:'Рамазан Бајрам',sv:'Id al-fitr, slutet på ramadan.',cat:'mus',isl:'fitr',off:'all'},
 {id:'kurban',mk:'Курбан Бајрам',sv:'Id al-adha, offerfesten.',cat:'mus',isl:'adha',off:'mus'},
@@ -235,12 +309,43 @@ const H=[
 {id:'bosn',mk:'Меѓународен ден на Бошњаците',sv:'Bosniakernas dag.',cat:'sam',d:'09-28',off:'bos'},
 {id:'alb',mk:'Ден на Албанската азбука',sv:'Det albanska alfabetets dag.',cat:'sam',d:'11-22',off:'alb'},
 {id:'tur',mk:'Ден на наставата на турски јазик',sv:'Dagen för undervisning på turkiska.',cat:'sam',d:'12-21',off:'tur'},
-{id:'katpet',mk:'Велики Петок (католички)',sv:'Långfredag enligt den västliga kalendern.',cat:'sam',w:-2,off:'kat'},
+{id:'katpet',mk:'Велики Петок (католички)',sv:'Långfredag enligt den västliga kalendern.',cat:'sam',w:-2},
 {id:'katvel',mk:'Втор ден Велигден (католички)',sv:'Annandag påsk enligt den västliga kalendern.',cat:'sam',w:1,off:'kat'},
 {id:'svetci',mk:'Сите Светци',sv:'Alla helgons dag.',cat:'sam',d:'11-01',off:'kat'},
 {id:'katboz',mk:'Божиќ (католички)',sv:'Juldagen enligt den västliga kalendern.',cat:'sam',d:'12-25',off:'kat'},
 {id:'yk',mk:'Јом Кипур',sv:'Försoningsdagen.',cat:'sam',heb:'yk',off:'jud'}
 ];
+const APP_VERSION=4;
+// Vanliga slavor (nya stilens datum enligt МПЦ)
+const SAINTS=[
+['ignatij','Игнатовден','S:t Ignatios Teoforos','01-02'],['naum1','Св. Наум Охридски','S:t Naum av Ohrid, vinterfesten','01-05'],['stefan','Стефановден','S:t Stefan','01-09'],['vasilij','Василица','S:t Basilius','01-14'],['jovan','Јовановден','Johannes Döparen','01-20'],['atanas','Атанасовден','S:t Athanasios','01-31'],
+['trifun','Трифунден','S:t Tryfon','02-14'],['haralamp','Св. Харалампиј','S:t Charalambos','02-23'],['mladenci','Младенци','De fyrtio martyrerna','03-22'],['blagovec','Благовештение','Bebådelsedagen','04-07'],
+['gjorgji','Ѓурѓовден','S:t Georg','05-06'],['eremija','Св. Еремија','Profeten Jeremia','05-14'],['kim','Св. Кирил и Методиј','Kyrillos och Methodios','05-24'],['konst','Св. Константин и Елена','Konstantin och Helena','06-03'],
+['naum2','Св. Наум Охридски (летен)','S:t Naum av Ohrid, sommarfesten','07-03'],['ivan','Ивановден','Johannes Döparens födelse','07-07'],['petar','Петровден','Petrus och Paulus','07-12'],['pavel','Павловден','De tolv apostlarna','07-13'],['nedela','Св. Недела','S:t Kyriake','07-20'],['prokopij','Св. Прокопиј','S:t Prokopios','07-21'],['marina','Огнена Марија','S:t Marina','07-30'],
+['ilija','Илинден','Profeten Elias','08-02'],['pantel','Св. Пантелејмон','S:t Panteleimon','08-09'],['preobr','Преображение','Kristi förklaring','08-19'],['golema','Голема Богородица','Marie avsomnande','08-28'],
+['glavosek','Св. Јован Главосек','Johannes Döparens halshuggning','09-11'],['mala','Мала Богородица','Marie födelse','09-21'],['krst','Крстовден','Korsets upphöjelse','09-27'],
+['petka','Петковден','S:ta Petka (Paraskeva)','10-27'],['luka','Св. Лука','Evangelisten Lukas','10-31'],['mitar','Митровден','S:t Demetrios','11-08'],['arang','Аранѓеловден','Ärkeängeln Mikael','11-21'],['zlatoust','Св. Јован Златоуст','Johannes Chrysostomos','11-26'],
+['voved','Воведение','Marie tempelgång','12-04'],['kliment','Св. Климент Охридски','Kliment av Ohrid','12-08'],['andrej','Андреевден','Aposteln Andreas','12-13'],['varvara','Св. Варвара','S:ta Barbara','12-17'],['nikola','Никољден','S:t Nikolaus','12-19'],['spiridon','Св. Спиридон','S:t Spyridon','12-25'],
+['todor','Тодорица','S:t Theodor, första lördagen i fastan',-43],['spas','Спасовден','Kristi himmelsfärd',39],['duh','Духовден','Pingst, Heliga Trefaldighet',49]
+].map(([k,mk,sv,w])=>typeof w==='number'?{k,mk,sv,e:w}:{k,mk,sv,d:w});
+const KIND={slava:{mk:'Слава',sv:'Familjens slava'},imenden:{mk:'Имен ден',sv:'Namnsdag'},sobor:{mk:'Собор',sv:'Byns fest'}};
+let FAM=[];
+try{const f=JSON.parse(localStorage.getItem('mkcal-fam')||'[]');if(Array.isArray(f))FAM=f.filter(x=>x&&KIND[x.kind]&&typeof x.id==='string').slice(0,30)}catch(e){}
+const saveFam=()=>{try{localStorage.setItem('mkcal-fam',JSON.stringify(FAM))}catch(e){}};
+function famHol(x){
+ const s=x.saint==='custom'?null:SAINTS.find(q=>q.k===x.saint);
+ const name=s?s.mk:String(x.name||'').slice(0,60);
+ const who=String(x.who||'').slice(0,60);
+ const o={id:'fam-'+x.id,mk:name+' – '+KIND[x.kind].mk,sv:KIND[x.kind].sv+(who?' · '+who:'')+(s?' · '+s.sv:'')+'.',cat:'fam',fam:x};
+ if(s){if(s.d)o.d=s.d;else o.e=s.e}else if(/^\d{2}-\d{2}$/.test(x.date||''))o.d=x.date;else return null;
+ return o}
+
+const INFO={"nova": {"bg": "Nyåret enligt den vanliga (gregorianska) kalendern. Den kyrkliga nyårsfesten kommer två veckor senare, på Vasilica.", "how": ["Nyårsafton firas med familj och vänner, fyrverkerier och fest på torgen.", "Många firar nyår två gånger: nu och på Vasilica den 14 januari."], "say": "Среќна Нова Година!"}, "kolede": {"bg": "Kvällen före julafton. Namnet kommer från de gamla vintersolståndsfesterna (koleda) som fick ett kristet innehåll.", "how": ["Stora brasor tänds i kvarteren och på torgen, och grannar samlas runt elden.", "Barn går runt och sjunger kolede-sånger och får frukt, nötter och mynt."], "food": "Valnötter, torkad frukt och godis till barnen."}, "badnik": {"bg": "Julafton, dagen före Kristi födelse. Julfastan slutar med en fastemiddag på kvällen.", "how": ["Tidigt på morgonen går barn från hus till hus och sjunger. I många städer går barn i procession med en gyllene stjärna, Betlehemsstjärnan.", "På kvällen samlas familjen kring ett fastebord (посна вечера) utan kött, mjölk och ägg.", "Ett bröd med ett mynt inbakat bryts sist. Den som får myntet har tur hela året."], "food": "Bönor (тавче гравче), sarma med ris, fisk, valnötter, torkad frukt, inlagda grönsaker och brödet med mynt (лепче со паричка)."}, "bozik": {"bg": "Kristi födelse. Firas den 7 januari eftersom den makedonska kyrkan följer den julianska kalendern, som ligger 13 dagar efter.", "how": ["Morgongudstjänst i kyrkan.", "Stor familjemåltid. Julfastan är slut och köttet är tillbaka på bordet.", "Man hälsar varandra med julhälsningen i stället för \"god dag\"."], "food": "Fläsk eller lamm, pita, sarma med kött och kakor.", "say": "Христос се роди! – Навистина се роди!"}, "bozik2": {"bg": "Annandag jul, då kyrkan hedrar Jungfru Maria, Jesu mor (Собор на Пресвета Богородица).", "how": ["Släktbesök fortsätter. Många passar på att hälsa på dem de inte hann träffa på juldagen."]}, "vasilica": {"bg": "Basilius den stores dag och nyårsdagen i den julianska kalendern, \"det gamla nyåret\".", "how": ["Nyårskvällen den 13 januari firas med fest, ofta en andra nyårsfest.", "En pita bakas med ett mynt i. Den som hittar myntet får lycka under året.", "I Vevčani vid Ohrid hålls en maskerad karneval som är över tusen år gammal. De maskerade kallas vasiličari och driver bort det onda med satir och trummor."], "food": "Pita med ett inbakat mynt, fläsk och festmat.", "say": "Среќна Стара Нова Година!"}, "vodici": {"bg": "Herrens dop (Богојавление). Kristus döptes i floden Jordan av Johannes Döparen. Dagen handlar om vattnets välsignelse.", "how": ["Prästen välsignar vattnet och kastar ett träkors i floden eller sjön. Män hoppar i det iskalla vattnet för att hämta upp det.", "Den som får tag i korset sägs få lycka och välsignelse hela året.", "De största ceremonierna är i Ohridsjön och i floden Vardar i Skopje.", "Man tar med sig välsignat vatten hem och stänker det i huset."], "food": "Dagen före, den 18 januari, är strikt fastedag."}, "jovan": {"bg": "Dagen efter Vodici hedras Johannes Döparen, som döpte Kristus.", "how": ["Namnsdag för alla som heter Jovan, Jovana, Jovanka med flera. Vänner ringer och gratulerar.", "En vanlig familjeslava."], "say": "Среќен имен ден!"}, "atanas": {"bg": "S:t Athanasios av Alexandria, kyrkofader på 300-talet. I folktraditionen betyder dagen att vintern börjar vända.", "how": ["Namnsdag för Atanas och Atanasija.", "En vanlig familjeslava."]}, "sava": {"bg": "S:t Sava (1100-talet) grundade den självständiga serbiska kyrkan och är skolornas skyddshelgon i den serbiska traditionen.", "how": ["Ledig dag för den serbiska gemenskapen i Nordmakedonien.", "Skolfester och gudstjänster."]}, "trifun": {"bg": "S:t Tryfon, vinodlarnas skyddshelgon.", "how": ["Vinodlare går ut i vingårdarna, beskär de första rankorna och häller vin över dem för en god skörd.", "Firas särskilt i vinbygder som Tikveš."], "food": "Vin, bröd och kokt mat i vingården."}, "sretenie": {"bg": "Herrens frambärande i templet, 40 dagar efter julen. Den gamle Simeon tog emot Jesusbarnet.", "how": ["Gudstjänst i kyrkan."]}, "martinki": {"bg": "Den 1 mars knyts röda och vita trådar för hälsa och vår. Seden finns i hela Balkan och står sedan 2017 på Unescos lista över immateriellt kulturarv.", "how": ["Man ger varandra мартинки: tvinnade röda och vita trådar runt handleden.", "Tråden bärs tills man ser den första storken eller svalan, eller ett blommande träd. Sedan hängs den i ett träd."], "say": "Среќен Први март!"}, "mladenci": {"bg": "De fyrtio martyrerna i Sebaste, soldater som frös ihjäl på en isbelagd sjö för sin tro på 300-talet. Dagen räknas också som vårens första dag.", "how": ["I Štip går man upp på kullen Isar och hälsar på 40 bekanta på vägen. Man plockar 40 småstenar och 40 blommor eller kvistar från mandelträden.", "På toppen önskar man sig något och kastar 39 stenar i floden Bregalnica. Den sista läggs under kudden. Festen står på Unescos lista sedan 2013.", "I andra trakter bakar man 40 små bröd eller kakor."], "food": "Dagen ligger i stora fastan: fastemat."}, "blagovec": {"bg": "Ängeln Gabriel kommer till Maria och bebådar att hon ska föda Guds son. Dagen är exakt nio månader före jul (i kyrkans kalender).", "how": ["Gudstjänst i kyrkan."], "food": "Dagen ligger i stora fastan, men fisk är tillåten."}, "jazik": {"bg": "Den 5 maj 1945 publicerades beslutet om det makedonska alfabetet i tidningen Nova Makedonija. Regeringen utlyste dagen 2019. Den är en vanlig arbetsdag.", "how": ["Skolor, universitet och bibliotek ordnar läsningar och föredrag om språket."]}, "gjurgj": {"bg": "S:t Georg, krigare och martyr. I folktraditionen är det sommarhalvårets början: boskapen drevs upp till sommarbetet i bergen.", "how": ["Tidigt på morgonen plockar man örter och blommor och binder kransar till dörrar och boskap.", "Man tvättar sig i morgondagg eller källvatten för hälsa.", "Gungor hängs upp i träden och unga gungar och sjunger Ѓурѓовден-sånger.", "Dagen firas även av turkar och romer som Hıdırellez."], "food": "Lamm är traditionell festmat."}, "trud": {"bg": "Arbetarnas internationella dag.", "how": ["Utflykter och picknick i naturen. Många tar långhelg."]}, "kim": {"bg": "Bröderna Kyrillos och Methodios skapade det första slaviska skriftspråket på 800-talet. Deras lärjungar Kliment och Naum spred det från Ohrid.", "how": ["Högtider i skolor och kyrkor, och kransar läggs vid brödernas statyer.", "Allslavisk upplysningsdag."]}, "ivan": {"bg": "Johannes Döparens födelse, mitt i sommaren (Еньовден).", "how": ["Läkeörter plockas före soluppgången, då de sägs ha mest kraft.", "Kransar av blommor och örter binds och hängs på dörrarna."]}, "petar": {"bg": "Apostlarna Petrus och Paulus, kyrkans två huvudapostlar. Petrusfastan slutar dagen före.", "how": ["Gudstjänst och mässor i kyrkor helgade åt Petrus och Paulus.", "En vanlig familjeslava."], "say": "Среќен имен ден! (till Petar, Pavle, Petra och Pavlina)"}, "ilinden": {"bg": "Dagen förenar två händelser. Ilindenupproret mot Osmanska riket började den 2 augusti 1903 och Kruševorepubliken utropades. Den 2 augusti 1944 hölls ASNOM, där den makedonska staten grundades. Det är också profeten Elias dag.", "how": ["Den centrala högtiden hålls i Kruševo vid Mečkin Kamen, där upprorsmännen gjorde sitt sista motstånd.", "ASNOM högtidlighålls vid klostret Prohor Pčinjski.", "Kransnedläggningar, kultur och historiska skådespel."]}, "preobr": {"bg": "Kristi förklaring på berget Tabor, där lärjungarna såg honom stråla av ljus.", "how": ["De första druvorna och frukterna bärs till kyrkan och välsignas."], "food": "Dagen ligger i Mariafastan, men fisk är tillåten."}, "golema": {"bg": "Jungfru Marias död och upptagning till himlen (Успение). En av årets största högtider, föregången av två veckors fasta.", "how": ["Pilgrimsfärder till klostren tillägnade Maria. Många vakar natten före i kyrkan.", "En vanlig familjeslava och bykyrkfest."]}, "nezav": {"bg": "Den 8 september 1991 röstade medborgarna för självständighet från Jugoslavien i en folkomröstning.", "how": ["Statliga ceremonier, flaggor och konserter."]}, "mala": {"bg": "Jungfru Marias födelse.", "how": ["Gudstjänst och bykyrkfester (собор) där kyrkan är tillägnad Maria."]}, "krst": {"bg": "Korsets upphöjelse, till minne av att kejsarinnan Helena fann Kristi kors i Jerusalem.", "how": ["Korset bärs ut och välsignas i kyrkan."], "food": "Strikt fastedag."}, "vost": {"bg": "Den 11 oktober 1941 började det väpnade motståndet mot ockupationen, med attacker i Prilep och Kumanovo.", "how": ["Kransnedläggningar vid minnesmärken över partisanerna."]}, "revol": {"bg": "Den 23 oktober 1893 grundades Makedoniska revolutionära organisationen (MRO) i Thessaloniki. Den ledde kampen för frihet och senare Ilindenupproret.", "how": ["Kransnedläggningar och minnesceremonier."]}, "mitar": {"bg": "S:t Demetrios av Thessaloniki. I folkkalendern börjar vintern vid Mitrovden.", "how": ["En vanlig familjeslava.", "Lördagen före är minnesdag för de döda (задушница)."]}, "arang": {"bg": "Ärkeängeln Mikael och alla himmelska makter. Det är alltså en ängladag.", "how": ["En vanlig familjeslava och namnsdag för Mihail och Mihaela."]}, "voved": {"bg": "Den treåriga Maria förs till templet i Jerusalem.", "how": ["Gudstjänst."], "food": "Dagen ligger i julfastan, men fisk är tillåten."}, "kliment": {"bg": "Kliment av Ohrid, lärjunge till Kyrillos och Methodios, grundade Ohrids litterära skola på 800-talet och undervisade tusentals elever. Han är skolornas och bildningens skyddshelgon.", "how": ["Skolor och universitetet i Skopje, som bär hans namn, firar dagen.", "Högtidlig gudstjänst i Ohrid."]}, "nikola": {"bg": "S:t Nikolaus av Myra, känd för sin godhet mot fattiga och barn. Han är en av de mest älskade helgonen och en mycket vanlig slava.", "how": ["Släkt och vänner kommer på besök hos familjer med Nikoljden som slava. Ingen behöver bjudas in.", "Barnen kan få pengar eller mynt.", "Vete, vin och särskilt bröd tas till kyrkan för välsignelse."], "food": "Dagen ligger i julfastan, så bordet är fastemat: fisk, sarma med ris, bönor och sallader."}, "procka": {"bg": "Söndagen före stora fastan. Man ber om förlåtelse innan fastan börjar.", "how": ["Yngre besöker äldre, kysser deras hand och ber om förlåtelse. Svaret är \"Бог да прости\".", "Brasor tänds på kvällen.", "Lek: ett kokt ägg hängs i ett snöre och barnen försöker fånga det med munnen (амкање)."], "food": "Sista kvällen med mejeri och ägg, till exempel pita med ost, innan fastan.", "say": "Прости ми! – Бог да прости."}, "todor": {"bg": "S:t Theodor, lördagen i första fasteveckan. I folkkalendern markerar dagen övergången från vinter till vår.", "how": ["Kokt vete välsignas i kyrkan till minne av de döda.", "I vissa trakter hedras dragdjuren och hålls hästlopp."], "food": "Fastemat."}, "lazar": {"bg": "Kristus väcker upp Lasarus från de döda, dagen före palmsöndagen.", "how": ["Unga flickor, лазарки, klär sig i kransar och går från hus till hus. De sjunger sånger som välsignar familjen och får ägg och små gåvor.", "Varje by har ofta sina egna lazarsånger."]}, "cvet": {"bg": "Kristi intåg i Jerusalem, en vecka före påsk.", "how": ["Videkvistar välsignas i kyrkan och tas med hem, där de sätts vid ikonen."], "food": "Fisk är tillåten trots fastan."}, "velcet": {"bg": "Den sista måltiden. Påskförberedelserna börjar.", "how": ["Påskäggen färgas. Det första ägget färgas rött före soluppgången.", "Det första ägget ställs vid ikonen och sparas till nästa påsk."]}, "velpet": {"bg": "Kristi korsfästelse. Årets sorgligaste dag.", "how": ["Ingen fest eller musik. Gudstjänst med procession runt kyrkan med Kristi gravkläde (епитафиј)."], "food": "Strikt fasta, många äter nästan ingenting."}, "velsab": {"bg": "Dagen då Kristus låg i graven.", "how": ["Vid midnatt förkunnas uppståndelsen i alla kyrkor. Alla tänder ljus och går tre varv runt kyrkan.", "Man tar med sig det tända ljuset hem."]}, "velig": {"bg": "Kristi uppståndelse. Årets största kristna högtid.", "how": ["Man hälsar med påskhälsningen i stället för \"god dag\" ända till Spasovden.", "Äggknackning: man slår äggen mot varandra, och den vars ägg håller får tur.", "Firandet pågår i tre dagar, med gudstjänst, processioner med kors och bykyrkfester (собори) med sång och oro-dans."], "food": "Röda ägg, lamm, påskbröd (козинак) och pita.", "say": "Христос воскресе! – Навистина воскресе!"}, "velig2": {"bg": "Andra påskdagen. Ledig för alla i Nordmakedonien.", "how": ["Släktbesök och utflykter. På många håll går processioner med kors till heliga platser."]}, "spas": {"bg": "Kristi himmelsfärd, 40 dagar efter påsk. Påskhälsningen används till denna dag.", "how": ["Gudstjänst. En vanlig familjeslava och bykyrkfest."]}, "duhpet": {"bg": "Lagen ger ortodoxa en ledig fredag inför Duhovden. Det blir en långhelg med Задушница och pingst.", "how": ["Många åker hem till hembyn för att besöka familjens gravar på lördagen."]}, "zadus1": {"bg": "Minneslördag för de döda före köttfastan. Kyrkan har tre sådana lördagar om året.", "how": ["Familjen besöker gravarna, tänder ljus och tar med mat och vete, som välsignas och delas ut till minne av de döda."], "food": "Kokt vete (жито) med socker och nötter."}, "zadus": {"bg": "Minneslördag före pingst, den största av årets tre minnesdagar för de döda.", "how": ["Familjen besöker gravarna, tänder ljus och delar ut mat till minne av de döda."], "food": "Kokt vete (жито), bröd och frukt."}, "zadus3": {"bg": "Höstens minneslördag, före Mitrovden.", "how": ["Familjen besöker gravarna, tänder ljus och delar ut mat till minne av de döda."], "food": "Kokt vete (жито)."}, "duh": {"bg": "Pingst (Педесетница). Den helige Ande steg ned över apostlarna 50 dagar efter påsk. Kyrkans födelsedag. I folktraditionen är dagen förknippad med de dödas själar.", "how": ["Gudstjänst med knäböjningsböner.", "Kyrkan dekoreras med grönt."]}, "ramazan": {"bg": "Id al-fitr. Fastemånaden Ramadan slutar. En av islams två stora högtider och ledig dag för alla i Nordmakedonien.", "how": ["Dagen börjar med bajrambön i moskén.", "Därefter besöker man gravarna och hedrar släktens döda.", "Sedan besöker man släkt och grannar. Barn får godis och pengar."], "food": "Baklava, sötsaker och festmåltid.", "say": "Бајрам шериф мубарек олсун! / Честит Бајрам!"}, "kurban": {"bg": "Id al-adha, offerfesten, till minne av Abrahams vilja att offra sin son. Infaller under pilgrimsfärden till Mekka.", "how": ["Bajrambön i moskén på morgonen.", "Familjer som har råd slaktar ett offerdjur, ofta ett lamm. Köttet delas mellan familjen, släkt och de fattiga."], "food": "Lamm och baklava.", "say": "Бајрам шериф мубарек олсун! / Честит Бајрам!"}, "roma": {"bg": "Till minne av den första romska världskongressen i London 1971, där romernas flagga och hymn antogs.", "how": ["Kulturfester, musik och samlingar, särskilt i Šuto Orizari i Skopje."]}, "vlasi": {"bg": "Vlachernas (arumänernas) nationaldag, till minne av att Osmanska riket erkände dem som en egen gemenskap 1905.", "how": ["Kulturprogram i Kruševo, Bitola och Štip."]}, "bosn": {"bg": "Bosniakernas dag, till minne av bosniakernas nationella församling 1993.", "how": ["Kulturprogram och samlingar."]}, "alb": {"bg": "Den 22 november 1908 enades man om det albanska alfabetet vid kongressen i Bitola (Manastir).", "how": ["Ceremonier vid alfabetets museum i Bitola, och skolor firar."]}, "tur": {"bg": "Dagen till minne av att undervisning på turkiska infördes 1944.", "how": ["Skolfester och kulturprogram."]}, "katpet": {"bg": "Långfredag enligt den västliga kalendern, för katoliker och protestanter.", "how": ["Gudstjänst. Ingen ledig dag i Nordmakedonien."]}, "katvel": {"bg": "Annandag påsk enligt den västliga kalendern.", "how": ["Ledig dag för katoliker och protestanter."]}, "svetci": {"bg": "Alla helgons dag i den västliga kyrkan.", "how": ["Gravbesök och mässa. Ledig dag för katoliker."]}, "katboz": {"bg": "Juldagen enligt den gregorianska kalendern, för katoliker och protestanter.", "how": ["Midnattsmässa och familjefest. Ledig dag för katoliker."]}, "yk": {"bg": "Försoningsdagen, judendomens heligaste dag.", "how": ["Fasta från solnedgång till solnedgång och bön i synagogan. Ledig dag för den judiska gemenskapen."]}};
+const SAINT_BG={"ignatij": "S:t Ignatios av Antiokia, lärjunge till aposteln Johannes och martyr i Rom.", "naum1": "S:t Naum, lärjunge till Kyrillos och Methodios. Han grundade klostret Sveti Naum vid Ohridsjön där han ligger begravd. Huvudfesten är den 5 januari.", "naum2": "Sommarfesten för S:t Naum. Stora skaror samlas vid klostret Sveti Naum vid Ohridsjön.", "stefan": "Stefanos, den förste kristne martyren.", "haralamp": "S:t Charalambos, präst och martyr som enligt traditionen skyddar mot pest och sjukdom.", "eremija": "Profeten Jeremia.", "konst": "Kejsar Konstantin, som gjorde kristendomen tillåten, och hans mor Helena.", "pavel": "De tolv apostlarnas synax, dagen efter Petrovden. Namnsdag för Pavle och Pavlina.", "nedela": "S:ta Kyriake (Недела), martyr. Hennes namn betyder \"söndag\".", "prokopij": "S:t Prokopios, martyr. Bykyrkfester på många håll.", "marina": "S:ta Marina, kallad Огнена Марија. I folktraditionen skyddar hon mot eld och åska.", "pantel": "S:t Panteleimon, läkare och martyr som botade gratis. Klostret i Gorno Nerezi ovanför Skopje är tillägnat honom.", "glavosek": "Johannes Döparens halshuggning. Strikt fastedag.", "petka": "S:ta Petka (Paraskeva), en av de mest älskade kvinnliga helgonen på Balkan. En vanlig slava.", "luka": "Evangelisten Lukas, som enligt traditionen målade den första ikonen av Maria.", "zlatoust": "Johannes Chrysostomos, \"guldmunnen\", kyrkofader och predikant.", "andrej": "Aposteln Andreas, Petrus bror och den förste som kallades.", "varvara": "S:ta Barbara, martyr.", "spiridon": "S:t Spyridon, biskop och undergörare på Cypern.", "ilija": "Profeten Elias, som for till himlen i en vagn av eld. Samma dag som Ilinden.", "vasilij": "S:t Basilius den store, en av kyrkofäderna.", "gjorgji": "S:t Georg, krigare och martyr."};
+const SAINT_MAP={"jovan": "jovan", "atanas": "atanas", "trifun": "trifun", "mladenci": "mladenci", "blagovec": "blagovec", "gjorgji": "gjurgj", "kim": "kim", "ivan": "ivan", "petar": "petar", "ilija": "ilinden", "preobr": "preobr", "golema": "golema", "mala": "mala", "krst": "krst", "mitar": "mitar", "arang": "arang", "voved": "voved", "kliment": "kliment", "nikola": "nikola", "vasilij": "vasilica", "todor": "todor", "spas": "spas", "duh": "duh"};
+const KIND_INFO={"slava": {"bg": "Familjens slava (слава, домашен светец) är helgonet som skyddar hemmet. Det ärvs från far till son, och en kvinna som gifter sig tar över makens helgon. Familjen firar helgonets dag varje år.", "how": ["Ett slavabröd (колач/погача), kokt vete (жито), vin och ett ljus ställs fram vid helgonets ikon.", "Brödet och vetet välsignas, i kyrkan eller av prästen som kommer hem. Brödet skärs i kors och vin hälls över.", "Släkt och vänner kommer på besök. Traditionellt behöver ingen bjudas in.", "Faller dagen på en fastedag dukar man ett fastebord."], "say": "Честит празник!"}, "imenden": {"bg": "Namnsdagen (имен ден) firar den som bär helgonets namn.", "how": ["Vänner och kollegor ringer, skickar hälsningar eller kommer förbi.", "Firandet är ofta enklare än en slava."], "say": "Среќен имен ден!"}, "sobor": {"bg": "Собор är byns eller kyrkans fest, på dagen för det helgon som kyrkan är tillägnad. Hela byn och de som flyttat därifrån samlas.", "how": ["Gudstjänst i bykyrkan, gemensam måltid, musik och oro-dans.", "Många i diasporan reser hem till sin by just till собор."], "say": "Честит празник!"}};
+const EMBED={rev:2,app:APP_VERSION,updated:'2026-12-13',notes:'',holidays:H0,overrides:{}};
+let DATA=EMBED,H=H0,OV={};
 
 // ---------- helpers ----------
 const MON=['januari','februari','mars','april','maj','juni','juli','augusti','september','oktober','november','december'];
@@ -260,20 +365,25 @@ function calFind(y,cal,test){
  for(let t=Date.UTC(y,0,1);t<Date.UTC(y+1,0,1);t+=864e5){const p=f.formatToParts(new Date(t)),g=x=>p.find(q=>q.type===x)?.value;if(test(+g('month'),+g('day'),g('month'))){const u=new Date(t);return mk(u.getUTCFullYear(),u.getUTCMonth(),u.getUTCDate())}}
  return null}
 
-const cache={};
+let cache={};
 function occ(y){
  if(cache[y])return cache[y];
  const oe=orthEaster(y),we=westEaster(y),out=[];
- for(const h of H){
+ for(const h of [...H,...FAM.map(famHol).filter(Boolean)]){
   let d=null,approx=false;
-  if(h.d){const[m,dd]=h.d.split('-');d=mk(y,m-1,+dd)}
+  if(h.on){const[yy,m,dd]=h.on.split('-').map(Number);if(yy!==y)continue;d=mk(yy,m-1,dd)}
+  else if(h.d){const[m,dd]=h.d.split('-');d=mk(y,m-1,+dd)}
   else if(h.e!==undefined)d=add(oe,h.e);
   else if(h.w!==undefined)d=add(we,h.w);
+  else if(h.sat){const[m,dd]=h.sat.split('-');const t=mk(y,m-1,+dd);d=add(t,-((t.getDay()+1)%7||7))}
   else if(h.isl){d=calFind(y,'islamic-umalqura',h.isl==='fitr'?(m,dd)=>m===10&&dd===1:(m,dd)=>m===12&&dd===10);approx=true}
   else if(h.heb){d=calFind(y,'hebrew',(m,dd,raw)=>(raw==='Tishri'||m===1)&&dd===10);approx=true}
+  const ok=h.id+'|'+y;
+  if(ok in OV){if(OV[ok]===null)continue;const[yy,m,dd]=OV[ok].split('-').map(Number);d=mk(yy,m-1,dd);approx=false}
   if(!d||d.getFullYear()!==y)continue;
   const sunShift=h.off==='all'&&d.getDay()===0;
   out.push({...h,date:d,approx,sunShift});
+  if(sunShift)out.push({id:h.id+'-mon',mk:'Неработен ден',sv:'Ledig måndag eftersom '+h.mk+' infaller på en söndag.',cat:'stat',off:'all',date:add(d,1),approx,sunShift:false,moved:true});
  }
  out.sort((a,b)=>a.date-b.date);
  return cache[y]=out;
@@ -281,7 +391,7 @@ function occ(y){
 
 // ---------- state ----------
 const today=new Date();today.setHours(12,0,0,0);
-let st={y:today.getFullYear(),m:today.getMonth(),view:'month',on:{stat:1,ort:1,folk:1,mus:1,sam:0},hl:null};
+let st={y:today.getFullYear(),m:today.getMonth(),view:'month',on:{stat:1,ort:1,folk:1,mus:1,sam:0,fam:1},hl:null};
 try{const s=JSON.parse(localStorage.getItem('mkcal')||'null');if(s&&s.on)st.on={...st.on,...s.on};if(s&&s.alarm)document.getElementById('alarm').value=s.alarm}catch(e){}
 const save=()=>{try{localStorage.setItem('mkcal',JSON.stringify({on:st.on,alarm:document.getElementById('alarm').value}))}catch(e){}};
 const tagsOf=h=>{const t=[h.cat];if(h.off==='all'&&h.cat!=='stat')t.push('stat');return t};
@@ -303,7 +413,7 @@ function card(h){
  return `<article class="ev${st.hl===h.id+key(d)?' hl':''}" id="ev-${h.id}-${key(d)}" style="--c:var(${c})">
  <div class="top"><div class="date"><b>${d.getDate()}</b><small>${MON[d.getMonth()].slice(0,3)} · ${DOWS[d.getDay()]}</small></div>
  <div><h3>${esc(h.mk)}</h3><div class="tl">${esc(lat(h.mk))}</div><p>${esc(h.sv)}</p><div class="tags">${tags.join('')}</div></div></div>
- <div class="acts"><button class="btn pri" data-ics="${h.id}|${key(d)}">${icoCal}iPhone / .ics</button><a class="btn" href="${gLink(h)}" target="_blank" rel="noopener">${icoCal}Google Kalender</a></div></article>`}
+ <div class="acts"><button class="btn" data-info="${key(d)}|${h.id}">Läs mer</button><button class="btn pri" data-ics="${h.id}|${key(d)}">${icoCal}iPhone / .ics</button><a class="btn" href="${gLink(h)}" target="_blank" rel="noopener">${icoCal}Google Kalender</a></div></article>`}
 
 function render(){
  $('label').textContent=st.view==='month'?st.y:st.y;
@@ -317,7 +427,7 @@ function render(){
   const by={};for(const h of list){const k=key(h.date);(by[k]=by[k]||[]).push(h)}
   let cells='';for(let i=0;i<lead;i++)cells+='<span></span>';
   for(let i=1;i<=n;i++){const d=mk(st.y,st.m,i),k=key(d),hs=by[k]||[],free=hs.some(h=>h.off==='all');
-   const cls=['d',hs.length?'has':'',free?'free':'',k===key(today)?'today':'',d.getDay()===0?'sun':''].join(' ');
+   const cls=['d',hs.length?'has':'',free?'free':'',hs.some(h=>h.cat==='fam')?'famd':'',k===key(today)?'today':'',d.getDay()===0?'sun':''].join(' ');
    const lbl=hs.length?`${i} ${MON[st.m]}: ${hs.map(h=>h.mk).join(', ')}`:`${i} ${MON[st.m]}`;
    cells+=`<button class="${cls}" ${hs.length?`data-go="${hs[0].id}${k}"`:'tabindex="-1"'} aria-label="${esc(lbl)}">${i}<span class="dots">${hs.map(h=>`<i style="--c:var(${CATS[h.cat].c})"></i>`).join('')}</span></button>`}
   $('days').innerHTML=cells;
@@ -334,7 +444,7 @@ function render(){
 }
 
 function nextUp(){
- const all=[...occ(today.getFullYear()),...occ(today.getFullYear()+1)].filter(h=>h.date>=today&&(h.off==='all'||h.cat==='ort'||h.cat==='folk'));
+ const all=[...occ(today.getFullYear()),...occ(today.getFullYear()+1)].filter(h=>h.date>=today&&(h.off==='all'||h.cat==='ort'||h.cat==='folk'||h.cat==='fam'));
  const h=all[0];if(!h)return;
  const days=Math.round((h.date-today)/864e5);
  $('next').innerHTML=`<small>Nästa högtid</small><b>${esc(h.mk)}</b><div style="opacity:.85">${esc(lat(h.mk))}</div><span class="when">${days===0?'I dag':days===1?'I morgon':'Om '+days+' dagar'} · ${DOWS[h.date.getDay()]} ${h.date.getDate()} ${MON[h.date.getMonth()]}</span>`}
@@ -348,7 +458,7 @@ function alarmLines(){const a=$('alarm').value;const t={eve:'-PT6H',morn:'PT9H',
 function ics(items){
  const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Makedonska hogtider//SV','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Македонски празници'];
- for(const h of items){L.push('BEGIN:VEVENT','UID:'+h.id+'-'+ymd(h.date)+'@makedonska-hogtider','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+ymd(h.date),'DTEND;VALUE=DATE:'+ymd(add(h.date,1)),'SUMMARY:'+icsEsc(h.mk+' ('+lat(h.mk)+')'),'DESCRIPTION:'+icsEsc(desc(h)),'CATEGORIES:'+icsEsc(CATS[h.cat].sv),'TRANSP:TRANSPARENT',...alarmLines(),'END:VEVENT')}
+ for(const h of items){L.push('BEGIN:VEVENT','UID:'+h.id+'-'+h.date.getFullYear()+'@makedonska-hogtider','DTSTAMP:'+stamp,'SEQUENCE:'+(DATA.rev|0),'DTSTART;VALUE=DATE:'+ymd(h.date),'DTEND;VALUE=DATE:'+ymd(add(h.date,1)),'SUMMARY:'+icsEsc(h.mk+' ('+lat(h.mk)+')'),'DESCRIPTION:'+icsEsc(desc(h)),'CATEGORIES:'+icsEsc(CATS[h.cat].sv),'TRANSP:TRANSPARENT',...alarmLines(),'END:VEVENT')}
  L.push('END:VCALENDAR');return L.map(fold).join('\r\n')+'\r\n'}
 function gLink(h){const p=new URLSearchParams({action:'TEMPLATE',text:h.mk+' ('+lat(h.mk)+')',dates:ymd(h.date)+'/'+ymd(add(h.date,1)),details:desc(h)});return 'https://calendar.google.com/calendar/render?'+p.toString()}
 
@@ -366,7 +476,7 @@ $('prev').onclick=()=>{if(st.view==='month'){if(--st.m<0){st.m=11;st.y--}}else s
 $('nextb').onclick=()=>{if(st.view==='month'){if(++st.m>11){st.m=0;st.y++}}else st.y++;st.hl=null;render()};
 $('vm').onclick=()=>{st.view='month';render()};$('vy').onclick=()=>{st.view='year';render()};
 $('span').onchange=render;$('alarm').onchange=save;
-$('days').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;st.hl=b.dataset.go;render()});
+$('days').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;st.hl=b.dataset.go;render();openDay(b.dataset.go.slice(-10))});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ics]');if(!b)return;const[id,k]=b.dataset.ics.split('|');const y=+k.slice(0,4);const h=occ(y).find(x=>x.id===id&&key(x.date)===k);if(h)deliver(lat(h.mk).replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+y+'.ics',ics([h]))});
 $('expAll').onclick=()=>{const n=Number($('span').value),items=[];for(let y=st.y;y<st.y+n;y++)items.push(...visible(occ(y)).filter(h=>h.date>=today));if(!items.length){toast('Inga högtider valda');return}deliver('Makedonska-hogtider-'+st.y+(n>1?'-'+(st.y+n-1):'')+'.ics',ics(items))};
 $('dlgc').onclick=()=>$('dlg').close();
@@ -376,7 +486,118 @@ document.addEventListener('keydown',e=>{if(e.target.closest('input,select,textar
 // sun rays
 const g=document.querySelector('.sunbg g'),ray=document.getElementById('ray');for(let i=1;i<8;i++){const r=ray.cloneNode();r.removeAttribute('id');r.setAttribute('transform','rotate('+i*45+')');g.appendChild(r)}
 
-chips();nextUp();render();
+// ---------- infovy ----------
+function infoOf(h){
+ if(h.cat==='fam'&&h.fam){const k=KIND_INFO[h.fam.kind]||{},s=h.fam.saint,hid=SAINT_MAP[s],hi=hid?(H.find(x=>x.id===hid)?.info||INFO[hid]):null;
+  return{bg:[SAINT_BG[s]||(hi&&hi.bg)||'',k.bg].filter(Boolean).join(' '),how:[...(k.how||[]),...((hi&&hi.how)||[]).filter(t=>!/slava/i.test(t))].slice(0,7),food:hi&&hi.food,say:k.say}}
+ if(h.moved)return{bg:h.sv,how:['En helgdag som infaller på en söndag flyttas till måndagen. Helgdagar på lördagar flyttas inte.']};
+ return h.info||INFO[h.id]||null}
+function fastNote(d){
+ const y=d.getFullYear(),E=orthEaster(y),t=+d,md=pad(d.getMonth()+1)+'-'+pad(d.getDate()),inR=(a,b)=>t>=+a&&t<=+b;
+ const fishDays=[add(E,-7)].map(key);const fishMd=['04-07','08-19','12-04','12-19'];
+ const fish=fishDays.includes(key(d))||fishMd.includes(md)?' Fisk är tillåten den här dagen.':'';
+ if(['01-18','09-11','09-27'].includes(md))return'Strikt fastedag.';
+ if(inR(add(E,-48),add(E,-1)))return'Stora fastan (Велигденски пости): fastemat, utan kött, mejeri och ägg.'+fish;
+ const pS=add(E,57),pE=mk(y,6,11);if(+pS<=+pE&&inR(pS,pE))return'Petrusfastan (Петровденски пости): fastemat.'+fish;
+ if(inR(mk(y,7,14),mk(y,7,27)))return'Mariafastan (Богородични пости): fastemat.'+fish;
+ if(t>=+mk(y,10,28)||t<=+mk(y,0,6))return'Julfastan (Божиќни пости): fastemat.'+fish;
+ const free=inR(mk(y,0,7),mk(y,0,17))||inR(add(E,-69),add(E,-64))||inR(E,add(E,6))||inR(add(E,49),add(E,55));
+ if(!free&&(d.getDay()===3||d.getDay()===5))return'Onsdag och fredag är fastedagar: fastemat.';
+ return''}
+function detHtml(h){
+ const i=infoOf(h)||{},c=CATS[h.cat].c,d=h.date,f=(h.cat==='ort'||h.cat==='folk'||h.cat==='fam'||h.cat==='stat')?fastNote(d):'';
+ const tags=[h.off?`<span class="tag${h.off==='all'?' off':''}">${OFF[h.off]}</span>`:'',h.approx?'<span class="tag">Beräknat datum, ±1 dag</span>':'',`<span class="tag">${CATS[h.cat].sv}</span>`].join('');
+ return `<section class="dv" style="--c:var(${c})"><h2>${esc(h.mk)}</h2><div class="tl">${esc(lat(h.mk))} · ${DOWS[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}</div><div class="tags">${tags}</div>
+ ${i.bg?`<h4>Varför</h4><p>${esc(i.bg)}</p>`:`<p style="margin-top:12px">${esc(h.sv)}</p>`}
+ ${i.how&&i.how.length?`<h4>Så firar man</h4><ul>${i.how.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul>`:''}
+ ${i.food?`<h4>Mat</h4><p>${esc(i.food)}</p>`:''}
+ ${i.say?`<h4>Säg så här</h4><p class="say">${esc(i.say)}</p>`:''}
+ ${f?`<p class="fast">${esc(f)}</p>`:''}
+ <div class="acts"><button class="btn pri" data-ics="${h.id}|${key(d)}">${icoCal}iPhone / .ics</button><a class="btn" href="${gLink(h)}" target="_blank" rel="noopener">${icoCal}Google Kalender</a></div></section>`}
+function openDay(k,only){
+ const y=+k.slice(0,4);let hs=visible(occ(y)).filter(h=>key(h.date)===k);if(only)hs=occ(y).filter(h=>key(h.date)===k&&h.id===only);
+ if(!hs.length)return;
+ const d=hs[0].date;$('detT').textContent=DOWS[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear();
+ $('detB').innerHTML=hs.map(detHtml).join('');try{$('det').showModal()}catch(e){$('det').setAttribute('open','')}$('detB').scrollTop=0}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-info]');if(!b)return;const[k,id]=b.dataset.info.split('|');openDay(k,id)});
+$('detX').onclick=()=>$('det').close();
+$('det').addEventListener('click',e=>{if(e.target===$('det'))$('det').close()});
+
+// ---------- vår familj ----------
+{const byM={};for(const s of SAINTS){const g=s.d?MON[+s.d.slice(0,2)-1]:'rörliga (efter påsk)';(byM[g]=byM[g]||[]).push(s)}
+ $('fSaint').innerHTML=Object.entries(byM).map(([g,l])=>`<optgroup label="${g}">`+l.map(s=>`<option value="${s.k}">${esc(s.mk)}${s.d?' – '+(+s.d.slice(3))+' '+g.slice(0,3):''}</option>`).join('')+'</optgroup>').join('')+'<option value="custom">Annat helgon – ange datum själv</option>';
+ $('fSaint').value='petar';
+ $('fCMon').innerHTML=MON.map((m,i)=>`<option value="${pad(i+1)}">${m}</option>`).join('');}
+$('fSaint').onchange=()=>{$('fCustom').hidden=$('fSaint').value!=='custom'};
+function famRender(){
+ const y=today.getFullYear();
+ if(!FAM.length){$('famList').innerHTML='<p class="hint">Inga familjedagar ännu. Välj ert helgon till vänster.</p>';return}
+ $('famList').innerHTML=FAM.map(x=>{const h=famHol(x);if(!h)return'';const n=[...occ(y),...occ(y+1)].find(o=>o.id===h.id&&o.date>=today);
+  return `<div class="fe"><div><b>${esc(h.mk)}</b><small>${esc(h.sv)}${n?' · nästa: '+DOWS[n.date.getDay()]+' '+n.date.getDate()+' '+MON[n.date.getMonth()]+' '+n.date.getFullYear():''}</small></div>${n?`<button class="btn" data-info="${key(n.date)}|${h.id}">Läs mer</button><button class="btn" data-ics="${h.id}|${key(n.date)}">.ics</button>`:''}<button class="btn" data-del="${esc(x.id)}" aria-label="Ta bort ${esc(h.mk)}">Ta bort</button></div>`}).join('')}
+$('fAdd').onclick=()=>{
+ const saint=$('fSaint').value,x={id:Math.random().toString(36).slice(2,9),kind:$('fKind').value,saint,who:$('fWho').value.trim().slice(0,60)};
+ if(saint==='custom'){const nm=$('fCName').value.trim(),dd=+$('fCDay').value,mm=$('fCMon').value,max=new Date(2023,+mm,0).getDate();
+  if(!nm){toast('Skriv helgonets namn');$('fCName').focus();return}
+  if(!(dd>=1&&dd<=max)){toast('Ange en dag mellan 1 och '+max);$('fCDay').focus();return}
+  x.name=nm.slice(0,60);x.date=mm+'-'+pad(dd)}
+ if(FAM.length>=30){toast('Max 30 familjedagar');return}
+ FAM.push(x);saveFam();cache={};st.on.fam=1;save();chips();famRender();nextUp();render();$('fWho').value='';toast('Tillagt i kalendern')};
+$('famList').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;FAM=FAM.filter(x=>x.id!==b.dataset.del);saveFam();cache={};famRender();nextUp();render();toast('Borttaget')});
+
+// ---------- uppdateringar ----------
+const DATA_URL='holidays.json';
+const reD=/^\d{2}-\d{2}$/,reF=/^\d{4}-\d{2}-\d{2}$/;
+function clean(x){
+ if(!x||typeof x!=='object'||!Array.isArray(x.holidays)||!Number.isFinite(+x.rev))return null;
+ const hs=[];
+ for(const h of x.holidays){
+  if(!h||typeof h.id!=='string'||!/^[a-z0-9-]{1,40}$/i.test(h.id)||typeof h.mk!=='string'||!CATS[h.cat])continue;
+  const o={id:h.id,mk:h.mk.slice(0,120),sv:String(h.sv||'').slice(0,400),cat:h.cat};
+  if(h.off!==undefined){if(!OFF[h.off])continue;o.off=h.off}
+  if(typeof h.d==='string'&&reD.test(h.d))o.d=h.d;
+  else if(typeof h.on==='string'&&reF.test(h.on))o.on=h.on;
+  else if(typeof h.sat==='string'&&reD.test(h.sat))o.sat=h.sat;
+  else if(Number.isInteger(h.e))o.e=h.e;
+  else if(Number.isInteger(h.w))o.w=h.w;
+  else if(h.isl==='fitr'||h.isl==='adha')o.isl=h.isl;
+  else if(h.heb==='yk')o.heb='yk';
+  else continue;
+  if(h.info&&typeof h.info==='object'){const i=h.info,t=(v,n)=>typeof v==='string'?v.slice(0,n):undefined,inf={bg:t(i.bg,700),food:t(i.food,300),say:t(i.say,160)};if(Array.isArray(i.how))inf.how=i.how.filter(x=>typeof x==='string').slice(0,8).map(x=>x.slice(0,300));o.info=inf}
+  hs.push(o)}
+ if(!hs.length)return null;
+ const ov={};for(const[k,v]of Object.entries(x.overrides||{}))if(/^[a-z0-9-]{1,40}\|\d{4}$/i.test(k)&&(v===null||(typeof v==='string'&&reF.test(v))))ov[k]=v;
+ const ch=Array.isArray(x.changes)?x.changes.filter(c=>typeof c==='string').slice(0,8).map(c=>c.slice(0,200)):[];
+ return{rev:+x.rev,app:Number.isFinite(+x.app)?+x.app:APP_VERSION,updated:typeof x.updated==='string'?x.updated.slice(0,20):'',notes:typeof x.notes==='string'?x.notes.slice(0,300):'',changes:ch,holidays:hs,overrides:ov}}
+function apply(x){DATA=x;H=x.holidays;OV=x.overrides;cache={};info()}
+function info(){$('dataInfo').textContent='Högtidsdata version '+DATA.rev+(DATA.updated?' · uppdaterad '+DATA.updated:'')+(DATA===EMBED?' (inbyggd)':'')}
+function snapshot(){const y=today.getFullYear(),m={};for(const yy of[y,y+1])for(const h of occ(yy))if(!h.moved)m[h.id+'|'+yy]={mk:h.mk,date:h.date};return m}
+function diff(a,b){const out=[],f=d=>d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear();
+ for(const k in b){if(!a[k])out.push('Ny: '+b[k].mk+', '+f(b[k].date));else if(key(a[k].date)!==key(b[k].date))out.push(b[k].mk+': '+f(a[k].date)+' → '+f(b[k].date))}
+ for(const k in a)if(!b[k])out.push('Borttagen: '+a[k].mk+', '+f(a[k].date));return out}
+let pending=null;
+try{const c=clean(JSON.parse(localStorage.getItem('mkcal-data')||'null'));if(c&&c.rev>EMBED.rev)apply(c)}catch(e){}
+async function check(manual){
+ if(manual){$('chk').disabled=true;$('chk').textContent='Söker…'}
+ let x=null;
+ try{const r=await fetch(DATA_URL+'?t='+Date.now(),{cache:'no-store'});if(r.ok)x=clean(await r.json())}catch(e){}
+ if(manual){$('chk').disabled=false;$('chk').textContent='Sök efter uppdatering'}
+ if(!x){if(manual)toast('Kunde inte nå uppdateringsfilen');return}
+ if(x.app>APP_VERSION){pending={reload:true,x};show('En ny version av appen finns',x.notes,[]);return}
+ if(x.rev<=DATA.rev){if(manual)toast('Du har den senaste versionen ('+DATA.rev+')');return}
+ const before=snapshot(),old=DATA;apply(x);const after=snapshot();apply(old);
+ const d=diff(before,after);pending={x,d};
+ show('Uppdaterade högtider finns (version '+x.rev+')',x.notes,(x.changes.length?x.changes:d).slice(0,8),d.length)}
+function show(t,n,list,count){$('updT').textContent=t;$('updN').textContent=n||(count?count+' datum ändras för i år och nästa år.':'');$('updL').innerHTML=list.map(l=>'<li>'+esc(l)+'</li>').join('');$('upd').hidden=false}
+$('updLater').onclick=()=>{$('upd').hidden=true};
+$('updGo').onclick=()=>{if(!pending)return;
+ if(pending.reload){try{localStorage.setItem('mkcal-data',JSON.stringify(pending.x))}catch(e){}location.reload();return}
+ apply(pending.x);try{localStorage.setItem('mkcal-data',JSON.stringify(pending.x))}catch(e){}
+ const n=pending.d.length;pending=null;$('upd').hidden=true;famRender();nextUp();render();
+ toast(n?'Uppdaterat. Exportera igen så ändras händelserna i telefonen.':'Uppdaterat till senaste versionen')};
+$('chk').onclick=()=>check(true);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-(check.t||0)>36e5){check.t=Date.now();check(false)}});
+
+info();chips();famRender();nextUp();render();check.t=Date.now();check(false);
 }
 </script>
 </body>
