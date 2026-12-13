@@ -1,1 +1,1097 @@
+<!DOCTYPE html>
+<html lang="sv" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#09090b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Garagegymmet – Familjens Träningsguide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #09090b; /* zinc-950 */
+            color: #fafafa; /* zinc-50 */
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: none;
+        }
+        /* Dölj scrollbar i horisontella filterlistor men behåll scroll-funktion */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Taktil klickkänsla för knappar i garaget */
+        .btn-press:active {
+            transform: scale(0.96);
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-36 selection:bg-amber-500 selection:text-zinc-950">
 
+    <!-- Top Header & Profilväljare -->
+    <header class="sticky top-0 z-30 bg-zinc-950/95 backdrop-blur-md border-b border-zinc-800 px-4 pt-4 pb-3 shadow-lg">
+        <div class="max-w-2xl mx-auto">
+            <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-amber-500 flex items-center justify-center text-zinc-950 shadow-md shadow-amber-500/20">
+                        <!-- Hantel-ikon SVG -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14.4 14.4 9.6 9.6"/>
+                            <path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/>
+                            <path d="m21.5 21.5-1.4-1.4"/>
+                            <path d="M3.9 3.9 2.5 2.5"/>
+                            <path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-black tracking-tight text-white uppercase leading-none">Garagegymmet</h1>
+                        <p class="text-xs text-zinc-400 font-medium mt-0.5">Styrkeguide & Passlogg</p>
+                    </div>
+                </div>
+
+                <!-- Knapp för att lägga till ny övning -->
+                <button onclick="openAddModal()" class="btn-press bg-zinc-800 hover:bg-zinc-700 active:bg-zinc-600 text-amber-400 border border-zinc-700 px-3.5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-1.5 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    <span>Ny övning</span>
+                </button>
+            </div>
+
+            <!-- Profilväljare -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="profileSelector">
+                <!-- Genereras via JS -->
+            </div>
+        </div>
+    </header>
+
+    <!-- Huvudnavigering: Övningsbank vs Dagens Pass -->
+    <main class="max-w-2xl mx-auto px-4 pt-4">
+        <div class="grid grid-cols-2 gap-2 bg-zinc-900 p-1.5 rounded-2xl border border-zinc-800 mb-5">
+            <button id="tabLibrary" onclick="switchTab('library')" class="btn-press py-3 px-4 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 bg-amber-500 text-zinc-950 shadow">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                <span>Övningsguide</span>
+            </button>
+            <button id="tabWorkout" onclick="switchTab('workout')" class="btn-press py-3 px-4 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 text-zinc-300 hover:text-white">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+                <span>Dagens Pass</span>
+                <span id="workoutBadge" class="bg-amber-500 text-zinc-950 text-xs font-black px-2 py-0.5 rounded-full hidden">0</span>
+            </button>
+        </div>
+
+        <!-- VY 1: ÖVNINGSGUIDE -->
+        <div id="viewLibrary">
+            <!-- Sökfält -->
+            <div class="relative mb-4">
+                <input type="text" id="searchInput" oninput="renderExercises()" placeholder="Sök övning (t.ex. Knäböj, Rodd)..." class="w-full bg-zinc-900 border border-zinc-800 focus:border-amber-500 rounded-2xl pl-11 pr-4 py-3.5 text-base text-white placeholder-zinc-500 outline-none transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-zinc-500 absolute left-4 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </div>
+
+            <!-- Filter: Utrustning -->
+            <div class="mb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-zinc-400 block mb-1.5 px-1">Utrustning</span>
+                <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="equipmentFilters"></div>
+            </div>
+
+            <!-- Filter: Fokus / Muskelgrupp -->
+            <div class="mb-5">
+                <span class="text-xs font-bold uppercase tracking-wider text-zinc-400 block mb-1.5 px-1">Muskelgrupp & Fokus</span>
+                <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="categoryFilters"></div>
+            </div>
+
+            <!-- Övningslista -->
+            <div id="exerciseList" class="space-y-4">
+                <!-- Genereras via JS -->
+            </div>
+        </div>
+
+        <!-- VY 2: DAGENS PASS -->
+        <div id="viewWorkout" class="hidden">
+            <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 mb-5 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-lg font-extrabold text-white">Pass för <span id="workoutProfileName" class="text-amber-400">Alla</span></h2>
+                    <p class="text-xs text-zinc-400 mt-0.5">Bocka av seten allt eftersom. Klockan startar automatiskt om du vill.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <label class="flex items-center gap-2 text-xs font-semibold text-zinc-300 bg-zinc-800 px-3 py-2 rounded-xl border border-zinc-700 cursor-pointer">
+                        <input type="checkbox" id="autoTimerToggle" checked class="accent-amber-500 w-4 h-4 rounded">
+                        <span>Auto-vila</span>
+                    </label>
+                    <button onclick="clearWorkout()" class="btn-press bg-red-950/60 hover:bg-red-900/60 text-red-300 border border-red-900/50 px-3 py-2 rounded-xl text-xs font-bold">
+                        Töm pass
+                    </button>
+                </div>
+            </div>
+
+            <div id="workoutList" class="space-y-4">
+                <!-- Genereras via JS -->
+            </div>
+        </div>
+    </main>
+
+    <!-- FAST VILOTIMER I BOTTEN -->
+    <div class="fixed bottom-0 inset-x-0 z-40 bg-zinc-900/95 backdrop-blur-lg border-t-2 border-zinc-800 px-4 py-3 shadow-2xl">
+        <div class="max-w-2xl mx-auto flex items-center justify-between gap-3">
+            <!-- Timer-display -->
+            <div class="flex items-center gap-3">
+                <div id="timerRing" class="w-14 h-14 rounded-2xl bg-zinc-950 border-2 border-zinc-700 flex flex-col items-center justify-center transition-colors">
+                    <span id="timerDisplay" class="text-xl font-black tracking-tight text-white tabular-nums">01:30</span>
+                    <span id="timerStatus" class="text-[10px] font-bold uppercase text-zinc-400">Redo</span>
+                </div>
+                <div class="flex gap-1.5">
+                    <button onclick="toggleTimer()" id="timerToggleBtn" class="btn-press bg-amber-500 hover:bg-amber-400 text-zinc-950 font-black px-4 py-3 rounded-xl text-sm shadow-md shadow-amber-500/10">
+                        Starta
+                    </button>
+                    <button onclick="resetTimer()" class="btn-press bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-bold px-3 py-3 rounded-xl text-sm border border-zinc-700" title="Återställ">
+                        ↺
+                    </button>
+                </div>
+            </div>
+
+            <!-- Snabbval vilotid -->
+            <div class="flex items-center gap-1.5">
+                <button onclick="setTimerDuration(60)" data-sec="60" class="preset-btn btn-press px-3 py-3 rounded-xl text-xs font-extrabold bg-zinc-800 text-zinc-300 border border-zinc-700">60s</button>
+                <button onclick="setTimerDuration(90)" data-sec="90" class="preset-btn btn-press px-3 py-3 rounded-xl text-xs font-extrabold bg-amber-500/20 text-amber-400 border border-amber-500/50">90s</button>
+                <button onclick="setTimerDuration(120)" data-sec="120" class="preset-btn btn-press px-3 py-3 rounded-xl text-xs font-extrabold bg-zinc-800 text-zinc-300 border border-zinc-700">120s</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: LÄGG TILL EGEN ÖVNING -->
+    <div id="addModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-zinc-900 border-t sm:border border-zinc-700 w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-6 max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-black text-white">Lägg till övning</h3>
+                <button onclick="closeAddModal()" class="w-9 h-9 rounded-full bg-zinc-800 text-zinc-400 hover:text-white flex items-center justify-center font-bold text-lg">✕</button>
+            </div>
+
+            <form id="addExerciseForm" onsubmit="saveCustomExercise(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-zinc-400 mb-1">Övningens namn *</label>
+                    <input type="text" id="exName" required placeholder="t.ex. Bulgariska utfall" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-3 text-white focus:border-amber-500 outline-none">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-zinc-400 mb-1">Utrustning</label>
+                        <select id="exEquipment" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-3 text-white focus:border-amber-500 outline-none">
+                            <option value="Skivstång">Skivstång</option>
+                            <option value="Hantlar">Hantlar</option>
+                            <option value="Kettlebell">Kettlebell</option>
+                            <option value="Kroppsvikt">Kroppsvikt</option>
+                            <option value="Gummiband / Övrigt">Gummiband / Övrigt</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-zinc-400 mb-1">Fokus / Grupp</label>
+                        <select id="exCategory" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-3 text-white focus:border-amber-500 outline-none">
+                            <option value="Basövningar / De 5 stora">Basövningar / De 5 stora</option>
+                            <option value="Underkropp">Underkropp</option>
+                            <option value="Överkropp">Överkropp</option>
+                            <option value="Core & Anti-rotation">Core & Anti-rotation</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-zinc-400 mb-1">Standard Set</label>
+                        <input type="number" id="exSets" value="3" min="1" max="10" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-3 text-white focus:border-amber-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-zinc-400 mb-1">Standard Reps / Tid</label>
+                        <input type="text" id="exReps" value="8-10 reps" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-3 text-white focus:border-amber-500 outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-zinc-400 mb-1">Teknikpunkter / Cues (en per rad)</label>
+                    <textarea id="exCues" rows="3" placeholder="Brösta upp och spänn bålen&#10;Pressa knäna utåt&#10;Kontrollerad väg ner" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-3 text-white focus:border-amber-500 outline-none text-sm"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-zinc-400 mb-1">Vanliga misstag att undvika (en per rad)</label>
+                    <textarea id="exMistakes" rows="2" placeholder="Att ryggen rundas i botten&#10;Att hälarna lyfter från golvet" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-3 text-white focus:border-amber-500 outline-none text-sm"></textarea>
+                </div>
+
+                <div class="pt-2 flex gap-3">
+                    <button type="button" onclick="closeAddModal()" class="btn-press flex-1 bg-zinc-800 text-zinc-300 font-bold py-3.5 rounded-xl">Avbryt</button>
+                    <button type="submit" class="btn-press flex-1 bg-amber-500 text-zinc-950 font-black py-3.5 rounded-xl shadow-lg shadow-amber-500/20">Spara övning</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIS -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-emerald-500 text-zinc-950 font-extrabold text-sm px-5 py-3 rounded-2xl shadow-xl opacity-0 pointer-events-none transition-opacity duration-200">
+        Meddelande
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. DATA & INITIALT INNEHÅLL
+        // ==========================================
+        const PROFILES = ["Alla", "Caroline", "Isabelle", "Sofie", "Alexander"];
+        const EQUIPMENTS = ["Alla", "Skivstång", "Hantlar", "Kettlebell", "Kroppsvikt", "Gummiband / Övrigt"];
+        const CATEGORIES = ["Alla", "Basövningar / De 5 stora", "Underkropp", "Överkropp", "Core & Anti-rotation"];
+
+        const DEFAULT_EXERCISES = [
+            {
+                id: "ex-1",
+                name: "Knäböj med skivstång (Back Squat)",
+                equipment: "Skivstång",
+                category: "Basövningar / De 5 stora",
+                defaultSets: 4,
+                defaultReps: "6-8 reps",
+                cues: [
+                    "Placera stången stadigt över övre ryggen (trapezius), ej på nackkotorna.",
+                    "Ta ett djupt andetag in i magen (buktryck) innan du påbörjar lyftet.",
+                    "Böj i höft och knän samtidigt – pressa knäna utåt i tårnas riktning.",
+                    "Håll hela foten i golvet (stortå, lilltå, häl) och tryck ifrån kraftfullt uppåt."
+                ],
+                mistakes: [
+                    "Att knäna faller inåt (valgus) på vägen upp.",
+                    "Att överkroppen fälls framåt så det blir ett 'fällknivslyft'."
+                ],
+                isCustom: false
+            },
+            {
+                id: "ex-2",
+                name: "Marklyft (Deadlift)",
+                equipment: "Skivstång",
+                category: "Basövningar / De 5 stora",
+                defaultSets: 3,
+                defaultReps: "5-6 reps",
+                cues: [
+                    "Ställ dig med stången rakt över mitten av foten (ca 2–3 cm från smalbenen).",
+                    "Greppa stången, sänk höften tills smalbenen nuddar stången, brösta upp.",
+                    "Dra 'slacket' ur stången och tänk att du pressar golvet bort från dig.",
+                    "Lås ut höften i toppen utan att översträcka ländryggen bakåt."
+                ],
+                mistakes: [
+                    "Att rycka igång stången med rundad ländrygg.",
+                    "Att stången driver långt framför kroppen under lyftet."
+                ],
+                isCustom: false
+            },
+            {
+                id: "ex-3",
+                name: "Bänkpress (Bench Press)",
+                equipment: "Skivstång",
+                category: "Basövningar / De 5 stora",
+                defaultSets: 4,
+                defaultReps: "6-8 reps",
+                cues: [
+                    "Dra ihop skulderbladen och pressa ner dem i bänken innan du lyfter av.",
+                    "Ha fötterna stadigt planterade i golvet för stabilitet.",
+                    "Sänk stången kontrollerat mot nedre delen av bröstbenet med armbågarna i ca 45° vinkel.",
+                    "Pressa stången rakt upp och något bakåt mot startpositionen."
+                ],
+                mistakes: [
+                    "Att armbågarna pekar rakt utåt (90 grader), vilket belastar axlarna onödigt.",
+                    "Att studsa stången mot bröstkorgen."
+                ],
+                isCustom: false
+            },
+            {
+                id: "ex-4",
+                name: "Militärpress / Axelpress (Overhead Press)",
+                equipment: "Skivstång",
+                category: "Basövningar / De 5 stora",
+                defaultSets: 3,
+                defaultReps: "6-10 reps",
+                cues: [
+                    "Spänn säte och mage stenhårt – kroppen ska vara som en stel pelare.",
+                    "Håll armbågarna strax framför stången i startläget.",
+                    "Flytta hakan bakåt så stången kan gå rakt upp, och 'titta fram' under stången i toppen."
+                ],
+                mistakes: [
+                    "Att svanka kraftigt i ländryggen när det blir tungt.",
+                    "Att greppa för brett så underarmarna inte är lodräta."
+                ],
+                isCustom: false
+            },
+            {
+                id: "ex-5",
+                name: "Skivstångsrodd (Bent-Over Row)",
+                equipment: "Skivstång",
+                category: "Basövningar / De 5 stora",
+                defaultSets: 3,
+                defaultReps: "8-10 reps",
+                cues: [
+                    "Fäll fram i höften med rak rygg och lätt böjda knän (ca 45° överkroppsvinkel).",
+                    "Dra stången mot naveln/nedre revbenen genom att leda med armbågarna.",
+                    "Kläm ihop skulderbladen i toppläget och sänk kontrollerat."
+                ],
+                mistakes: [
+                    "Att gunga upp vikten med hjälp av hela överkroppen.",
+                    "Att dra upp axlarna mot öronen."
+                ],
+                isCustom: false
+            },
+            {
+                id: "ex-6",
+                name: "Goblet Squat",
+                equipment: "Kettlebell",
+                category: "Underkropp",
+                defaultSets: 3,
+                defaultReps: "10-12 reps",
+                cues: [
+                    "Håll kettlebellen (eller en hantel) tätt intill bröstet med armbågarna pekande nedåt.",
+                    "Sitt rakt ner mellan hälarna med upprätt överkropp.",
+                    "Använd armbågarna lätt mot insidan av knäna i bottenläget för att hålla dem ute."
+                ],
+                mistakes: [
+                    "Att hålla vikten för långt ut från bröstet så armarna tröttnar före benen.",
+                    "Att falla fram på tårna."
+                ],
+                isCustom: false
+            },
+            {
+                id: "ex-7",
+                name: "Rumänska marklyft (RDL)",
+                equipment: "Hantlar",
+                category: "Underkropp",
+                defaultSets: 3,
+                defaultReps: "8-12 reps",
+                cues: [
+                    "Starta stående. Lås knäna i en lätt böj (ca 15°) som inte ändras under övningen.",
+                    "Skjut rumpan rakt bakåt som om du ska stänga en bildörr med höften.",
+                    "Gå bara så djupt som du kan hålla ryggen helt rak och känna sträck i baksida lår."
+                ],
+                mistakes: [
+                    "Att böja mer på knäna i botten så det blir en knäböj istället för höftfällning.",
+                    "Att runda ryggen för att nå djupare ner."
+                ],
+                isCustom: false
+            },
+            {
+                id: "ex-8",
+                name: "Kettlebell Swing",
+                equipment: "Kettlebell",
+                category: "Underkropp",
+                defaultSets: 4,
+                defaultReps: "15-20 reps",
+                cues: [
+                    "Detta är en explosiv höftfällning (hinge), inte en knäböj!",
+                    "Fäll i höften när kulan passerar mellan benen, och snärta fram höften kraftfullt.",
+                    "Armarna fungerar bara som rep – kulan ska flyga upp till brösthöjd av höftkraften."
+                ],
+                mistakes: [
+                    "Att lyfta kettlebellen med axlar och armar.",
+                    "Att luta sig bakåt i toppläget istället för att stå rak som en planka."
+                ],
+                isCustom: false
+            },
+            {
+                id: "ex-9",
+                name: "Enarms hantelrodd",
+                equipment: "Hantlar",
+                category: "Överkropp",
+                defaultSets: 3,
+                defaultReps: "10-12 / sida",
+                cues: [
+                    "Stöd ena handen och knät på en bänk (eller stöd handen mot ett knä).",
+                    "Dra hanteln upp mot höftkammen (fickan), inte rakt upp mot axeln.",
+                    "Låt axeln sträcka ut lätt i botten och dra tillbaka skulderbladet först."
+                ],
+                mistakes: [
+                    "Att rotera hela överkroppen för att svinga upp vikten.",
+                    "Att kika framåt i en spegel och spänna nacken – titta ner mot golvet."
+                ],
+                isCustom: false
+            },
+            {
+                id: "ex-10",
+                name: "Armhävningar (Push-ups)",
+                equipment: "Kroppsvikt",
+                category: "Överkropp",
+                defaultSets: 3,
+                defaultReps: "8-15 reps",
+                cues: [
+                    "Händerna strax bredare än axelbrett. Spänn rumpa och mage så kroppen är spikrak.",
+                    "Sänk bröstet hela vägen ner mot golvet med armbågarna snett bakåt (pilform, ej T-form).",
+                    "Tryck ifrån golvet tills armarna är raka. (För lätt? Lägg fötterna på en bänk. För tungt? Händerna på bänk)."
+                ],
+                mistakes: [
+                    "Att höften hänger ner i en bananform.",
+                    "Att bara göra halva repetitioner utan att gå ner ordentligt."
+                ],
+                isCustom: false
+            },
+            {
+                id: "ex-11",
+                name: "Farmer's Walk (Bondpromenad)",
+                equipment: "Kettlebell",
+                category: "Core & Anti-rotation",
+                defaultSets: 3,
+                defaultReps: "30-40 meter",
+                cues: [
+                    "Plocka upp två tunga kettlebells eller hantlar med rak rygg.",
+                    "Stå stolt: sänk axlarna, brösta upp, blicken rakt fram.",
+                    "Gå med kontrollerade, stadiga steg utan att vagga i sidled."
+                ],
+                mistakes: [
+                    "Att gå för fort med sladdrig bål.",
+                    "Att låta axlarna falla framåt."
+                ],
+                isCustom: false
+            },
+            {
+                id: "ex-12",
+                name: "Dead Bug (Död skalbagge)",
+                equipment: "Kroppsvikt",
+                category: "Core & Anti-rotation",
+                defaultSets: 3,
+                defaultReps: "8-10 / sida",
+                cues: [
+                    "Ligg på rygg med armar rakt upp och knän böjda i 90° över höften.",
+                    "Pressa ner ländryggen i golvet så inget mellanrum finns.",
+                    "Sträck ut motsatt arm och ben långsamt mot golvet utan att svanken släpper."
+                ],
+                mistakes: [
+                    "Att tappa kontakten mellan ländrygg och golv när benet sänks.",
+                    "Att stressa igenom rörelsen."
+                ],
+                isCustom: false
+            },
+            {
+                id: "ex-13",
+                name: "Pallof Press (Anti-rotation)",
+                equipment: "Gummiband / Övrigt",
+                category: "Core & Anti-rotation",
+                defaultSets: 3,
+                defaultReps: "10-12 / sida",
+                cues: [
+                    "Fäst ett gummiband i brösthöjd i racket/stolpen. Stå med sidan mot fästpunkten.",
+                    "Håll bandet intill bröstet med båda händerna och ta ett steg ut så det sträcks.",
+                    "Pressa händerna rakt fram och motstå kraften som vill vrida din överkropp."
+                ],
+                mistakes: [
+                    "Att låta axlar och höfter vridas mot fästpunkten.",
+                    "Att stå med helt raka, låsta knän."
+                ],
+                isCustom: false
+            }
+        ];
+
+        // ==========================================
+        // 2. APPLIKATIONENS STATE & LOCALSTORAGE
+        // ==========================================
+        let state = {
+            currentProfile: localStorage.getItem('gg_profile') || 'Alla',
+            selectedEquipment: 'Alla',
+            selectedCategory: 'Alla',
+            activeTab: 'library', // 'library' eller 'workout'
+            exercises: [],
+            workouts: JSON.parse(localStorage.getItem('gg_workouts') || '{}'),
+            expandedCards: {}
+        };
+
+        // Ladda övningar (standard + användarens egna)
+        function loadExercises() {
+            const custom = JSON.parse(localStorage.getItem('gg_custom_exercises') || '[]');
+            state.exercises = [...DEFAULT_EXERCISES, ...custom];
+        }
+
+        function saveWorkouts() {
+            localStorage.setItem('gg_workouts', JSON.stringify(state.workouts));
+            updateWorkoutBadge();
+        }
+
+        // ==========================================
+        // 3. UI-RENDERING & INTERAKTION
+        // ==========================================
+        function init() {
+            loadExercises();
+            renderProfiles();
+            renderFilters();
+            renderExercises();
+            renderWorkout();
+            updateWorkoutBadge();
+        }
+
+        // Profilväljare
+        function renderProfiles() {
+            const container = document.getElementById('profileSelector');
+            container.innerHTML = PROFILES.map(profile => {
+                const isActive = state.currentProfile === profile;
+                return `
+                    <button onclick="selectProfile('${profile}')" 
+                        class="btn-press px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap transition border ${
+                            isActive 
+                            ? 'bg-amber-500 text-zinc-950 border-amber-400 shadow-md shadow-amber-500/20' 
+                            : 'bg-zinc-900 text-zinc-300 border-zinc-800 hover:bg-zinc-800'
+                        }">
+                        ${profile === 'Alla' ? '👥 Alla' : '👤 ' + profile}
+                    </button>
+                `;
+            }).join('');
+            document.getElementById('workoutProfileName').textContent = state.currentProfile;
+        }
+
+        function selectProfile(profile) {
+            state.currentProfile = profile;
+            localStorage.setItem('gg_profile', profile);
+            renderProfiles();
+            renderWorkout();
+            updateWorkoutBadge();
+            showToast(`Profil: ${profile}`);
+        }
+
+        // Filterknappar
+        function renderFilters() {
+            const eqContainer = document.getElementById('equipmentFilters');
+            eqContainer.innerHTML = EQUIPMENTS.map(eq => {
+                const active = state.selectedEquipment === eq;
+                return `
+                    <button onclick="setEquipmentFilter('${eq}')" 
+                        class="btn-press px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap border transition ${
+                            active 
+                            ? 'bg-zinc-100 text-zinc-950 border-white' 
+                            : 'bg-zinc-900 text-zinc-400 border-zinc-800 hover:text-zinc-200'
+                        }">
+                        ${eq}
+                    </button>
+                `;
+            }).join('');
+
+            const catContainer = document.getElementById('categoryFilters');
+            catContainer.innerHTML = CATEGORIES.map(cat => {
+                const active = state.selectedCategory === cat;
+                return `
+                    <button onclick="setCategoryFilter('${cat}')" 
+                        class="btn-press px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap border transition ${
+                            active 
+                            ? 'bg-amber-500/20 text-amber-400 border-amber-500' 
+                            : 'bg-zinc-900 text-zinc-400 border-zinc-800 hover:text-zinc-200'
+                        }">
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function setEquipmentFilter(eq) {
+            state.selectedEquipment = eq;
+            renderFilters();
+            renderExercises();
+        }
+
+        function setCategoryFilter(cat) {
+            state.selectedCategory = cat;
+            renderFilters();
+            renderExercises();
+        }
+
+        // Växla flik
+        function switchTab(tab) {
+            state.activeTab = tab;
+            const tabLib = document.getElementById('tabLibrary');
+            const tabWork = document.getElementById('tabWorkout');
+            const viewLib = document.getElementById('viewLibrary');
+            const viewWork = document.getElementById('viewWorkout');
+
+            if (tab === 'library') {
+                tabLib.className = "btn-press py-3 px-4 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 bg-amber-500 text-zinc-950 shadow";
+                tabWork.className = "btn-press py-3 px-4 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 text-zinc-300 hover:text-white";
+                viewLib.classList.remove('hidden');
+                viewWork.classList.add('hidden');
+            } else {
+                tabWork.className = "btn-press py-3 px-4 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 bg-amber-500 text-zinc-950 shadow";
+                tabLib.className = "btn-press py-3 px-4 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 text-zinc-300 hover:text-white";
+                viewWork.classList.remove('hidden');
+                viewLib.classList.add('hidden');
+                renderWorkout();
+            }
+        }
+
+        // Rendera Övningslista
+        function renderExercises() {
+            const list = document.getElementById('exerciseList');
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+
+            const filtered = state.exercises.filter(ex => {
+                const matchEq = state.selectedEquipment === 'Alla' || ex.equipment === state.selectedEquipment;
+                const matchCat = state.selectedCategory === 'Alla' || ex.category === state.selectedCategory;
+                const matchSearch = !query || 
+                    ex.name.toLowerCase().includes(query) || 
+                    ex.equipment.toLowerCase().includes(query) ||
+                    ex.category.toLowerCase().includes(query);
+                return matchEq && matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                list.innerHTML = `
+                    <div class="text-center py-12 bg-zinc-900/50 rounded-3xl border border-zinc-800/80 px-4">
+                        <p class="text-zinc-400 font-semibold">Inga övningar matchade ditt filter.</p>
+                        <button onclick="resetAllFilters()" class="mt-3 text-amber-400 text-sm font-bold underline">Återställ filter</button>
+                    </div>
+                `;
+                return;
+            }
+
+            const currentWorkout = state.workouts[state.currentProfile] || [];
+
+            list.innerHTML = filtered.map(ex => {
+                const isExpanded = !!state.expandedCards[ex.id];
+                const inWorkout = currentWorkout.some(item => item.exerciseId === ex.id);
+
+                return `
+                    <article class="bg-zinc-900 border border-zinc-800 rounded-3xl overflow-hidden shadow-md transition">
+                        <!-- Kort-header (Klickbar för att fälla ut teknik) -->
+                        <div class="p-4 sm:p-5">
+                            <div class="flex items-start justify-between gap-3">
+                                <div onclick="toggleCard('${ex.id}')" class="cursor-pointer flex-1">
+                                    <div class="flex flex-wrap items-center gap-1.5 mb-2">
+                                        <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold uppercase tracking-wide bg-zinc-800 text-amber-400 border border-zinc-700">
+                                            ${ex.equipment}
+                                        </span>
+                                        <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-semibold bg-zinc-800/70 text-zinc-300">
+                                            ${ex.category}
+                                        </span>
+                                        ${ex.isCustom ? '<span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-indigo-950 text-indigo-300 border border-indigo-800">Egen</span>' : ''}
+                                    </div>
+                                    <h3 class="text-lg sm:text-xl font-extrabold text-white leading-snug">${ex.name}</h3>
+                                    <p class="text-sm text-zinc-400 font-semibold mt-1">Rekommendation: <span class="text-zinc-200">${ex.defaultSets} set × ${ex.defaultReps}</span></p>
+                                </div>
+
+                                <!-- Knapp: Lägg i Dagens Pass -->
+                                <button onclick="addToWorkout('${ex.id}')" 
+                                    class="btn-press shrink-0 px-3.5 py-3 rounded-2xl font-extrabold text-xs flex flex-col items-center justify-center gap-1 transition border ${
+                                        inWorkout 
+                                        ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/50' 
+                                        : 'bg-amber-500 text-zinc-950 border-amber-400 shadow-md shadow-amber-500/10'
+                                    }">
+                                    <span class="text-base leading-none">${inWorkout ? '✓' : '+'}</span>
+                                    <span>${inWorkout ? 'I passet' : 'Lägg till'}</span>
+                                </button>
+                            </div>
+
+                            <!-- Visa/Dölj Teknik-knapp -->
+                            <button onclick="toggleCard('${ex.id}')" class="mt-3 w-full py-2.5 px-3 rounded-xl bg-zinc-950/70 hover:bg-zinc-950 border border-zinc-800/80 text-xs font-bold text-zinc-300 flex items-center justify-between transition">
+                                <span>${isExpanded ? 'Dölj teknik & misstag' : 'Visa teknikpunkter & vanliga misstag'}</span>
+                                <span class="text-amber-400 font-black">${isExpanded ? '▲' : '▼'}</span>
+                            </button>
+                        </div>
+
+                        <!-- Utfällbar sektion: Teknik & Misstag -->
+                        ${isExpanded ? `
+                            <div class="px-4 sm:px-5 pb-5 pt-1 border-t border-zinc-800/80 bg-zinc-950/40 space-y-4">
+                                <div>
+                                    <h4 class="text-xs font-black uppercase tracking-wider text-emerald-400 mb-2 flex items-center gap-1.5">
+                                        <span>✓</span> Teknikpunkter (Cues)
+                                    </h4>
+                                    <ul class="space-y-2">
+                                        ${ex.cues.map(cue => `
+                                            <li class="text-sm text-zinc-200 flex items-start gap-2.5 leading-relaxed">
+                                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-2 shrink-0"></span>
+                                                <span>${cue}</span>
+                                            </li>
+                                        `).join('')}
+                                    </ul>
+                                </div>
+
+                                ${ex.mistakes && ex.mistakes.length > 0 ? `
+                                    <div class="bg-red-950/25 border border-red-900/40 rounded-2xl p-3.5">
+                                        <h4 class="text-xs font-black uppercase tracking-wider text-red-400 mb-2 flex items-center gap-1.5">
+                                            <span>⚠</span> Vanliga misstag att undvika
+                                        </h4>
+                                        <ul class="space-y-1.5">
+                                            ${ex.mistakes.map(m => `
+                                                <li class="text-sm text-red-200/90 flex items-start gap-2 leading-relaxed">
+                                                    <span class="text-red-400 font-bold">•</span>
+                                                    <span>${m}</span>
+                                                </li>
+                                            `).join('')}
+                                        </ul>
+                                    </div>
+                                ` : ''}
+
+                                ${ex.isCustom ? `
+                                    <div class="pt-1 flex justify-end">
+                                        <button onclick="deleteCustomExercise('${ex.id}')" class="text-xs text-red-400 hover:text-red-300 font-bold underline">Ta bort egen övning</button>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        ` : ''}
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function toggleCard(id) {
+            state.expandedCards[id] = !state.expandedCards[id];
+            renderExercises();
+        }
+
+        function resetAllFilters() {
+            state.selectedEquipment = 'Alla';
+            state.selectedCategory = 'Alla';
+            document.getElementById('searchInput').value = '';
+            renderFilters();
+            renderExercises();
+        }
+
+        // ==========================================
+        // 4. DAGENS PASS & SET-LOGGNING
+        // ==========================================
+        function addToWorkout(exerciseId) {
+            const ex = state.exercises.find(e => e.id === exerciseId);
+            if (!ex) return;
+
+            if (!state.workouts[state.currentProfile]) {
+                state.workouts[state.currentProfile] = [];
+            }
+
+            // Skapa standard-set
+            const setsArray = Array.from({ length: ex.defaultSets }, () => ({
+                weight: '',
+                reps: ex.defaultReps.replace(' reps', ''),
+                done: false
+            }));
+
+            state.workouts[state.currentProfile].push({
+                uid: Date.now() + Math.random().toString(36).substr(2, 5),
+                exerciseId: ex.id,
+                name: ex.name,
+                equipment: ex.equipment,
+                sets: setsArray
+            });
+
+            saveWorkouts();
+            renderExercises();
+            showToast(`Lade till ${ex.name}`);
+        }
+
+        function updateWorkoutBadge() {
+            const list = state.workouts[state.currentProfile] || [];
+            const badge = document.getElementById('workoutBadge');
+            if (list.length > 0) {
+                badge.textContent = list.length;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function renderWorkout() {
+            const container = document.getElementById('workoutList');
+            const list = state.workouts[state.currentProfile] || [];
+
+            if (list.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-14 bg-zinc-900/60 border border-zinc-800 rounded-3xl px-6">
+                        <div class="text-4xl mb-3">🏋️</div>
+                        <h3 class="text-lg font-extrabold text-white mb-1">Inget pass planerat än</h3>
+                        <p class="text-sm text-zinc-400 mb-5">Gå till Övningsguiden och tryck på "+ Lägg till" på de övningar du vill köra idag.</p>
+                        <button onclick="switchTab('library')" class="btn-press bg-amber-500 text-zinc-950 font-black px-6 py-3 rounded-2xl text-sm">
+                            Välj övningar
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = list.map((item, exIndex) => {
+                const completedSets = item.sets.filter(s => s.done).length;
+                const allDone = completedSets === item.sets.length && item.sets.length > 0;
+
+                return `
+                    <div class="bg-zinc-900 border ${allDone ? 'border-emerald-500/50' : 'border-zinc-800'} rounded-3xl p-4 sm:p-5 shadow-md">
+                        <div class="flex items-start justify-between gap-2 mb-4">
+                            <div>
+                                <span class="text-[11px] font-bold uppercase text-amber-400">${item.equipment}</span>
+                                <h3 class="text-lg font-extrabold text-white">${item.name}</h3>
+                            </div>
+                            <button onclick="removeWorkoutItem(${exIndex})" class="text-zinc-500 hover:text-red-400 p-2 text-sm font-bold" title="Ta bort från pass">✕</button>
+                        </div>
+
+                        <!-- Tabellhuvud -->
+                        <div class="grid grid-cols-12 gap-2 text-[11px] font-bold uppercase text-zinc-500 px-1 mb-2">
+                            <div class="col-span-2">Set</div>
+                            <div class="col-span-4">Vikt (kg)</div>
+                            <div class="col-span-4">Reps</div>
+                            <div class="col-span-2 text-right">Klar</div>
+                        </div>
+
+                        <!-- Set-rader -->
+                        <div class="space-y-2.5">
+                            ${item.sets.map((set, setIndex) => `
+                                <div class="grid grid-cols-12 gap-2 items-center p-1.5 rounded-2xl transition ${set.done ? 'bg-emerald-950/30 border border-emerald-800/40' : 'bg-zinc-950 border border-zinc-800'}">
+                                    <div class="col-span-2 font-black text-sm text-center ${set.done ? 'text-emerald-400' : 'text-zinc-400'}">
+                                        #${setIndex + 1}
+                                    </div>
+                                    <div class="col-span-4">
+                                        <input type="text" inputmode="decimal" value="${set.weight}" placeholder="kg"
+                                            onchange="updateSetField(${exIndex}, ${setIndex}, 'weight', this.value)"
+                                            class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-2.5 py-2 text-center font-bold text-white text-sm focus:border-amber-500 outline-none">
+                                    </div>
+                                    <div class="col-span-4">
+                                        <input type="text" value="${set.reps}" placeholder="reps"
+                                            onchange="updateSetField(${exIndex}, ${setIndex}, 'reps', this.value)"
+                                            class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-2.5 py-2 text-center font-bold text-white text-sm focus:border-amber-500 outline-none">
+                                    </div>
+                                    <div class="col-span-2 flex justify-end">
+                                        <button onclick="toggleSetDone(${exIndex}, ${setIndex})" 
+                                            class="btn-press w-11 h-11 rounded-xl font-black text-lg flex items-center justify-center transition ${
+                                                set.done 
+                                                ? 'bg-emerald-500 text-zinc-950 shadow-md shadow-emerald-500/20' 
+                                                : 'bg-zinc-800 text-zinc-400 hover:bg-zinc-700 border border-zinc-700'
+                                            }">
+                                            ✓
+                                        </button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <!-- Lägg till / Ta bort set -->
+                        <div class="flex items-center gap-2 mt-3 pt-3 border-t border-zinc-800/80">
+                            <button onclick="addSet(${exIndex})" class="btn-press flex-1 py-2 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 rounded-xl text-xs font-bold">+ Lägg till set</button>
+                            ${item.sets.length > 1 ? `
+                                <button onclick="removeLastSet(${exIndex})" class="btn-press px-3 py-2 bg-zinc-800/60 hover:bg-zinc-800 text-zinc-400 rounded-xl text-xs font-bold">- Ta bort set</button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateSetField(exIndex, setIndex, field, value) {
+            state.workouts[state.currentProfile][exIndex].sets[setIndex][field] = value;
+            saveWorkouts();
+        }
+
+        function toggleSetDone(exIndex, setIndex) {
+            const set = state.workouts[state.currentProfile][exIndex].sets[setIndex];
+            set.done = !set.done;
+            saveWorkouts();
+            renderWorkout();
+
+            // Starta vilotimer automatiskt när ett set bockas av
+            if (set.done && document.getElementById('autoTimerToggle').checked) {
+                resetTimer();
+                startTimer();
+            }
+        }
+
+        function addSet(exIndex) {
+            const sets = state.workouts[state.currentProfile][exIndex].sets;
+            const last = sets[sets.length - 1] || { weight: '', reps: '8-10' };
+            sets.push({ weight: last.weight, reps: last.reps, done: false });
+            saveWorkouts();
+            renderWorkout();
+        }
+
+        function removeLastSet(exIndex) {
+            const sets = state.workouts[state.currentProfile][exIndex].sets;
+            if (sets.length > 1) {
+                sets.pop();
+                saveWorkouts();
+                renderWorkout();
+            }
+        }
+
+        function removeWorkoutItem(exIndex) {
+            state.workouts[state.currentProfile].splice(exIndex, 1);
+            saveWorkouts();
+            renderWorkout();
+            renderExercises();
+        }
+
+        function clearWorkout() {
+            state.workouts[state.currentProfile] = [];
+            saveWorkouts();
+            renderWorkout();
+            renderExercises();
+            showToast("Passet är tömt");
+        }
+
+        // ==========================================
+        // 5. LÄGG TILL / TA BORT EGEN ÖVNING
+        // ==========================================
+        function openAddModal() {
+            document.getElementById('addModal').classList.remove('hidden');
+        }
+
+        function closeAddModal() {
+            document.getElementById('addModal').classList.add('hidden');
+        }
+
+        function saveCustomExercise(e) {
+            e.preventDefault();
+            const name = document.getElementById('exName').value.trim();
+            const equipment = document.getElementById('exEquipment').value;
+            const category = document.getElementById('exCategory').value;
+            const defaultSets = parseInt(document.getElementById('exSets').value, 10) || 3;
+            const defaultReps = document.getElementById('exReps').value.trim() || '8-10 reps';
+            
+            const cuesRaw = document.getElementById('exCues').value.trim();
+            const cues = cuesRaw ? cuesRaw.split('\n').map(s => s.trim()).filter(Boolean) : ['Håll god hållning och kontrollera rörelsen.'];
+            
+            const mistakesRaw = document.getElementById('exMistakes').value.trim();
+            const mistakes = mistakesRaw ? mistakesRaw.split('\n').map(s => s.trim()).filter(Boolean) : [];
+
+            const newEx = {
+                id: 'custom-' + Date.now(),
+                name,
+                equipment,
+                category,
+                defaultSets,
+                defaultReps,
+                cues,
+                mistakes,
+                isCustom: true
+            };
+
+            const customList = JSON.parse(localStorage.getItem('gg_custom_exercises') || '[]');
+            customList.push(newEx);
+            localStorage.setItem('gg_custom_exercises', JSON.stringify(customList));
+
+            loadExercises();
+            renderExercises();
+            document.getElementById('addExerciseForm').reset();
+            closeAddModal();
+            showToast("Ny övning sparad!");
+        }
+
+        function deleteCustomExercise(id) {
+            let customList = JSON.parse(localStorage.getItem('gg_custom_exercises') || '[]');
+            customList = customList.filter(ex => ex.id !== id);
+            localStorage.setItem('gg_custom_exercises', JSON.stringify(customList));
+            loadExercises();
+            renderExercises();
+            showToast("Egen övning borttagen");
+        }
+
+        // ==========================================
+        // 6. INBYGGD VILOTIMER + LJUDSIGNAL (Web Audio)
+        // ==========================================
+        let timerDuration = 90;
+        let timerRemaining = 90;
+        let timerInterval = null;
+        let isTimerRunning = false;
+
+        function playBeep() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const notes = [880, 1108.73, 1318.51]; // A5, C#6, E6
+                notes.forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.14);
+                    gain.gain.setValueAtTime(0.25, ctx.currentTime + idx * 0.14);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.14 + 0.35);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(ctx.currentTime + idx * 0.14);
+                    osc.stop(ctx.currentTime + idx * 0.14 + 0.35);
+                });
+            } catch (err) {
+                // Ignorera om ljud blockeras av webbläsare
+            }
+        }
+
+        function updateTimerUI() {
+            const mins = Math.floor(timerRemaining / 60).toString().padStart(2, '0');
+            const secs = (timerRemaining % 60).toString().padStart(2, '0');
+            document.getElementById('timerDisplay').textContent = `${mins}:${secs}`;
+
+            const ring = document.getElementById('timerRing');
+            const status = document.getElementById('timerStatus');
+            const toggleBtn = document.getElementById('timerToggleBtn');
+
+            if (timerRemaining === 0) {
+                ring.className = "w-14 h-14 rounded-2xl bg-emerald-500/20 border-2 border-emerald-400 flex flex-col items-center justify-center animate-pulse";
+                status.textContent = "KÖR!";
+                status.className = "text-[10px] font-black uppercase text-emerald-400";
+                toggleBtn.textContent = "Starta";
+            } else if (isTimerRunning) {
+                ring.className = "w-14 h-14 rounded-2xl bg-amber-500/10 border-2 border-amber-500 flex flex-col items-center justify-center";
+                status.textContent = "Vilar";
+                status.className = "text-[10px] font-bold uppercase text-amber-400";
+                toggleBtn.textContent = "Pausa";
+            } else {
+                ring.className = "w-14 h-14 rounded-2xl bg-zinc-950 border-2 border-zinc-700 flex flex-col items-center justify-center";
+                status.textContent = "Redo";
+                status.className = "text-[10px] font-bold uppercase text-zinc-400";
+                toggleBtn.textContent = "Starta";
+            }
+        }
+
+        function setTimerDuration(sec) {
+            timerDuration = sec;
+            resetTimer();
+
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                if (parseInt(btn.dataset.sec, 10) === sec) {
+                    btn.className = "preset-btn btn-press px-3 py-3 rounded-xl text-xs font-extrabold bg-amber-500/20 text-amber-400 border border-amber-500/50";
+                } else {
+                    btn.className = "preset-btn btn-press px-3 py-3 rounded-xl text-xs font-extrabold bg-zinc-800 text-zinc-300 border border-zinc-700";
+                }
+            });
+        }
+
+        function startTimer() {
+            if (isTimerRunning) return;
+            if (timerRemaining <= 0) timerRemaining = timerDuration;
+            isTimerRunning = true;
+            updateTimerUI();
+
+            timerInterval = setInterval(() => {
+                timerRemaining--;
+                if (timerRemaining <= 0) {
+                    timerRemaining = 0;
+                    clearInterval(timerInterval);
+                    isTimerRunning = false;
+                    playBeep();
+                }
+                updateTimerUI();
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            clearInterval(timerInterval);
+            isTimerRunning = false;
+            updateTimerUI();
+        }
+
+        function toggleTimer() {
+            if (isTimerRunning) {
+                pauseTimer();
+            } else {
+                startTimer();
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            isTimerRunning = false;
+            timerRemaining = timerDuration;
+            updateTimerUI();
+        }
+
+        // Toast-meddelande
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 2200);
+        }
+
+        // Starta appen vid laddning
+        window.onload = init;
+    </script>
+</body>
+</html>
